@@ -239,7 +239,7 @@ Skills that use Jira integration:
 
 | Skill | Description |
 |-------|-------------|
-| (coming soon) | Task Master to Jira sync |
+| [jira-taskmaster-sync](taskmaster-sync/) | Syncs Task Master tasks to Jira via workflow transitions |
 
 ## Resources
 
