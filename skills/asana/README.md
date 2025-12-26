@@ -192,7 +192,7 @@ Here's a complete `.mcp.json` with both Task Master and Asana:
 
 | Skill | Description |
 |-------|-------------|
-| (coming soon) | Task Master sync skills for Asana |
+| [taskmaster-sync](taskmaster-sync/) | Sync Task Master tasks to Asana |
 
 ## Troubleshooting
 

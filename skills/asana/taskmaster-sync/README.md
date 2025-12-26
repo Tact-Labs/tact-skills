@@ -39,7 +39,7 @@ Synchronizes Task Master tasks with Asana tasks.
 
 **Note**: Asana uses sections + a separate completed field, unlike Linear's workflow states.
 
-See [status-mapping.md](skills/references/status-mapping.md) for details.
+See [status-mapping.md](../../../docs/status-mapping.md) for details.
 
 ## Key Differences from Linear Sync
 
