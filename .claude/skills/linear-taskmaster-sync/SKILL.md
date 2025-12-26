@@ -1,0 +1,114 @@
+---
+name: linear-taskmaster-sync
+description: Syncs Task Master tasks to Linear workspace. Use this skill when (1) starting work on a Task Master task (automatically sync to Linear "In Progress"), (2) completing a Task Master task (sync to Linear "Done"), (3) manually syncing all tasks to Linear, or (4) checking Linear workspace connection. This skill ensures all Task Master task status changes are reflected in Linear with the "TACT" label.
+---
+
+# Task Master to Linear Sync
+
+This skill synchronizes Task Master tasks (`.taskmaster/tasks/tasks.json`) with a Linear workspace.
+
+## Prerequisites
+
+The Linear MCP plugin must be connected. Verify connection by listing teams:
+```bash
+mcp-cli call plugin_linear_linear/list_teams '{}'
+```
+
+If this fails, the user needs to configure the Linear plugin.
+
+## Status Mapping
+
+Task Master statuses map to Linear states as follows:
+
+| Task Master | Linear State |
+|-------------|--------------|
+| pending     | Backlog      |
+| in-progress | In Progress  |
+| done        | Done         |
+| review      | In Review    |
+| deferred    | Backlog      |
+| cancelled   | Canceled     |
+
+See `references/status-mapping.md` for details on handling edge cases.
+
+## Core Workflows
+
+### 1. Verify Linear Connection
+
+Before any sync operation, verify the connection:
+```bash
+mcp-cli call plugin_linear_linear/list_teams '{}'
+```
+
+If this returns teams, the connection is active. Store the team name for subsequent operations.
+
+### 2. Ensure TACT Label Exists
+
+Check if the "TACT" label exists:
+```bash
+mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "TACT"}'
+```
+
+If not found, create it:
+```bash
+mcp-cli call plugin_linear_linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
+```
+
+### 3. Get Available Statuses
+
+Fetch the team's workflow states to ensure correct state mapping:
+```bash
+mcp-cli call plugin_linear_linear/list_issue_statuses '{"team": "<team-name>"}'
+```
+
+### 4. Sync a Single Task
+
+When a task status changes:
+
+1. Read the task from `.taskmaster/tasks/tasks.json`
+2. Check if the task already has a Linear issue (stored in task metadata as `linearIssueId`)
+3. If no Linear issue exists, create one:
+```bash
+mcp-cli call plugin_linear_linear/create_issue '{"title": "<task-title>", "description": "<task-description>", "team": "<team>", "labels": ["TACT"], "state": "<mapped-state>"}'
+```
+4. If Linear issue exists, update it:
+```bash
+mcp-cli call plugin_linear_linear/update_issue '{"id": "<linear-issue-id>", "state": "<mapped-state>"}'
+```
+5. Store the Linear issue ID back in the task's metadata
+
+### 5. Sync All Tasks
+
+To sync all tasks from Task Master to Linear:
+
+1. Read all tasks from `.taskmaster/tasks/tasks.json`
+2. For each task without a `linearIssueId`, create a Linear issue
+3. For each task with a `linearIssueId`, update the Linear issue state
+
+## Task Metadata Extension
+
+When syncing, store the Linear issue ID in the task object:
+```json
+{
+  "id": "1",
+  "title": "Task Title",
+  "status": "in-progress",
+  "linearIssueId": "abc-123-def",
+  "linearIdentifier": "TEAM-42"
+}
+```
+
+## Automatic Sync Triggers
+
+This skill should be invoked automatically when:
+- `/tm:to-in-progress` is called - sync task to "In Progress"
+- `/tm:to-done` is called - sync task to "Done"
+- `/tm:to-pending` is called - sync task to "Backlog"
+- `/tm:to-review` is called - sync task to "In Review"
+- `/tm:to-cancelled` is called - sync task to "Canceled"
+
+## Manual Sync Command
+
+To sync all tasks manually, read `.taskmaster/tasks/tasks.json` and sync each task.
+
+See `references/sync-workflow.md` for the complete step-by-step workflow.

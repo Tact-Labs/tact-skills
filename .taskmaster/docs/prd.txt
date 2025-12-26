@@ -1,0 +1,227 @@
+# Claude PM Sync Skills - Product Requirements Document
+
+## Problem Statement
+
+Solo developers and small teams using AI-assisted development tools face a disconnect between their spec-driven development workflows and project management tools. When working with Claude Code and spec tools like Task Master, Kiro, or BMAD Code, task status changes happen locally but don't reflect in team PM tools (Linear, Jira, Asana).
+
+## Solution
+
+A collection of Claude Code skills (markdown files) that teach Claude how to sync tasks between spec tools and PM tools using existing MCP plugins. Users copy the skill files they need to their project's `.claude/` directory.
+
+**This repository contains only markdown files:**
+- Skill definitions (SKILL.md)
+- Command files (start-task.md, complete-task.md, etc.)
+- Setup documentation (README.md files)
+
+**This repository does NOT contain:**
+- Install scripts or CLI tools
+- MCP server implementations
+- Any executable code
+
+## Target Users
+
+Solo developers and small teams using Claude Code with:
+- A spec tool (Task Master, Spec Kit, Kiro, BMAD Code)
+- A PM tool with an MCP plugin (Linear, Jira, Asana)
+
+## Repository Structure
+
+```
+skills/
+├── linear/
+│   ├── README.md                    # Linear MCP plugin setup guide
+│   └── taskmaster-sync/
+│       ├── README.md                # Task Master setup + usage
+│       ├── SKILL.md                 # Main skill definition
+│       └── commands/
+│           ├── start-task.md
+│           ├── complete-task.md
+│           ├── review-task.md
+│           ├── cancel-task.md
+│           ├── sync.md
+│           ├── sync-task.md
+│           └── check-connection.md
+│
+├── jira/
+│   ├── README.md                    # Jira MCP plugin setup guide
+│   └── taskmaster-sync/
+│       └── (same structure)
+│
+└── asana/
+    ├── README.md                    # Asana MCP plugin setup guide
+    └── taskmaster-sync/
+        └── (same structure)
+
+docs/
+├── getting-started.md               # How to use this repo
+└── status-mapping.md                # Canonical status definitions
+
+README.md                            # Project overview
+```
+
+## Capability: PM Tool Setup Guides
+
+Each PM tool folder contains a README.md explaining how to configure the MCP plugin.
+
+### Feature: Linear Setup Guide (skills/linear/README.md)
+- **Content**: Instructions for setting up the Linear MCP plugin
+- **Includes**:
+  - Link to Linear MCP plugin repository
+  - .mcp.json configuration example
+  - How to get Linear API key
+  - Verification steps (list_teams command)
+
+### Feature: Jira Setup Guide (skills/jira/README.md)
+- **Content**: Instructions for setting up the Jira MCP plugin
+- **Includes**:
+  - Link to Jira MCP plugin repository
+  - .mcp.json configuration example
+  - How to get Atlassian API token
+  - Verification steps
+
+### Feature: Asana Setup Guide (skills/asana/README.md)
+- **Content**: Instructions for setting up the Asana MCP plugin
+- **Includes**:
+  - Link to Asana MCP plugin repository
+  - .mcp.json configuration example
+  - How to get Asana personal access token
+  - Verification steps
+
+---
+
+## Capability: Task Master Sync Skills
+
+Skills that sync Task Master tasks with PM tools.
+
+### Feature: Linear/TaskMaster Skill (skills/linear/taskmaster-sync/)
+- **README.md**: How to install skill + link to Task Master docs
+- **SKILL.md**: Skill definition with:
+  - Description of sync behavior
+  - Status mapping (pending->Backlog, in-progress->In Progress, done->Done, etc.)
+  - Instructions for reading tasks from .taskmaster/tasks/tasks.json
+  - Instructions for using Linear MCP plugin (list_teams, create_issue, update_issue, etc.)
+  - How to store linearIssueId and linearIdentifier in task metadata
+- **commands/**: 7 command files
+  - start-task.md: Set task to in-progress, sync to Linear "In Progress"
+  - complete-task.md: Set task to done, sync to Linear "Done"
+  - review-task.md: Set task to review, sync to Linear "In Review" (or fallback)
+  - cancel-task.md: Set task to cancelled, sync to Linear "Canceled"
+  - sync.md: Full sync of all tasks
+  - sync-task.md: Sync single task by ID
+  - check-connection.md: Verify Linear MCP plugin is working
+
+### Feature: Jira/TaskMaster Skill (skills/jira/taskmaster-sync/)
+- **Same structure as Linear version**
+- **Key differences**:
+  - Uses Jira MCP plugin calls
+  - Jira uses transitions instead of direct state changes
+  - Stores jiraIssueId and jiraKey in task metadata
+  - Status mapping uses Jira workflow states
+
+### Feature: Asana/TaskMaster Skill (skills/asana/taskmaster-sync/)
+- **Same structure as Linear version**
+- **Key differences**:
+  - Uses Asana MCP plugin calls
+  - Asana uses sections for status (or completed boolean)
+  - Uses tags instead of labels
+  - Stores asanaTaskId in task metadata
+
+---
+
+## Capability: Documentation
+
+### Feature: Main README.md
+- Project overview and purpose
+- Quick start guide (copy files to .claude/)
+- Compatibility matrix (which skills are available)
+- Links to PM tool setup guides
+- Contributing guidelines
+
+### Feature: Getting Started Guide (docs/getting-started.md)
+- Step-by-step setup instructions
+- How to copy skill files to your project
+- How to verify the skill is loaded
+- Example workflow
+
+### Feature: Status Mapping Reference (docs/status-mapping.md)
+- Canonical status definitions (pending, in-progress, done, review, deferred, cancelled)
+- Mapping table for each PM tool
+- How status sync works
+
+---
+
+## Capability: Future Spec Tool Adapters
+
+These are documented for future implementation after Task Master skills are complete.
+
+### Spec Kit Adapter Skills
+- Research Spec Kit task format and file locations
+- Create skills/linear/speckit-sync/, skills/jira/speckit-sync/, skills/asana/speckit-sync/
+- Same command structure, different task reading/writing logic
+
+### Kiro Adapter Skills
+- Research Kiro task format and file locations
+- Create skills for all 3 PM tools
+
+### BMAD Code Adapter Skills
+- Research BMAD Code task format and file locations
+- Create skills for all 3 PM tools
+
+---
+
+## Development Phases
+
+### Phase 1: Foundation + Linear/TaskMaster
+**Goal**: Complete working Linear + Task Master integration as reference implementation
+
+Tasks:
+1. Create main README.md with project overview and quick start
+2. Create docs/getting-started.md with detailed setup instructions
+3. Create docs/status-mapping.md with canonical definitions
+4. Create skills/linear/README.md with Linear MCP plugin setup
+5. Review and update existing skills/linear/taskmaster-sync/ files to match structure
+6. Ensure all 7 commands work correctly with Linear MCP plugin
+7. Create skills/linear/taskmaster-sync/README.md with Task Master setup link
+
+### Phase 2: Jira/TaskMaster
+**Goal**: Add Jira support using Linear as template
+
+Tasks:
+1. Create skills/jira/README.md with Jira MCP plugin setup
+2. Create skills/jira/taskmaster-sync/SKILL.md adapted for Jira
+3. Create skills/jira/taskmaster-sync/commands/ (7 files)
+4. Create skills/jira/taskmaster-sync/README.md
+
+### Phase 3: Asana/TaskMaster
+**Goal**: Add Asana support
+
+Tasks:
+1. Create skills/asana/README.md with Asana MCP plugin setup
+2. Create skills/asana/taskmaster-sync/SKILL.md adapted for Asana
+3. Create skills/asana/taskmaster-sync/commands/ (7 files)
+4. Create skills/asana/taskmaster-sync/README.md
+
+### Phase 4: Future Spec Tools (Deferred)
+**Goal**: Add support for Spec Kit, Kiro, BMAD Code
+
+- Research each tool's task format
+- Create adapter skills for each PM tool combination
+- Update documentation and compatibility matrix
+
+---
+
+## Success Criteria
+
+- User can copy skill files to their project and sync Task Master to Linear within 5 minutes
+- All 7 commands work correctly for each PM tool integration
+- Documentation is clear and complete
+- Skills use correct MCP plugin calls (verified against real PM tools)
+
+---
+
+## Notes
+
+- Existing skills/linear/taskmaster-sync/ files should be reviewed and updated, not rewritten from scratch
+- Each skill should be self-contained (user only copies what they need)
+- Commands should use mcp-cli patterns for calling MCP tools
+- SKILL.md files should include status mapping reference inline
