@@ -47,3 +47,20 @@ See [status-mapping.md](../../../docs/status-mapping.md) for details.
 - **Completed Field**: Separate boolean from section placement
 - **Tags vs Labels**: Asana uses workspace-level tags
 - **GIDs**: Asana uses long numeric GIDs instead of UUIDs
+
+## Known Limitations
+
+### Section Assignment Not Supported
+
+The current Asana MCP plugin does not support assigning tasks to specific sections:
+
+- `asana_create_task` - no `section` parameter in schema
+- `asana_update_task` - only updates name, notes, assignee, completed, due dates (no section)
+
+**Impact**: Tasks are created in the project's default section regardless of status. The `completed` flag is set correctly, but section-based organization is not possible.
+
+**Workaround**: Manually move tasks to the correct section in Asana UI after sync.
+
+### Tags Not Supported
+
+The Asana MCP plugin does not include tools for creating or assigning tags. The "TACT" tag functionality is not currently implementable.

@@ -54,3 +54,21 @@ mcp-cli call asana/create_tag '{"workspace": "<workspace-gid>", "name": "TACT", 
    - Created X, Updated Y, Total Z tasks synced
    - Workspace + Project used
 
+## Known Limitations
+
+### Section Assignment Not Supported
+
+The current Asana MCP plugin does not support assigning tasks to specific sections. Available tools:
+
+- `asana_create_task` - no `section` parameter in schema
+- `asana_update_task` - can only update name, notes, assignee, completed, due dates (no section)
+- `asana_get_project_sections` - read-only
+
+**Impact**: Tasks are created in the project's default section regardless of their Task Master status. The `completed` flag is set correctly (done/cancelled tasks are marked complete), but section-based organization (To Do, In Progress, Done) is not possible.
+
+**Workaround**: Manually move tasks to the correct section in the Asana UI after sync, or wait for the Asana MCP plugin to add section assignment support.
+
+### Tags Not Supported
+
+The Asana MCP plugin does not include tools for creating or assigning tags. The "TACT" tag functionality described in step 4 is not currently implementable.
+
