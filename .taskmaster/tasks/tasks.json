@@ -204,12 +204,59 @@
         "status": "done",
         "subtasks": [],
         "updatedAt": "2025-12-26T18:21:27.158Z"
+      },
+      {
+        "id": "23",
+        "title": "Add .tact config support for Task Master sync",
+        "description": "Introduce a user-editable config file (e.g., `.tact/config.toml`) to provide default metadata for TACT Task Master sync.",
+        "details": "Define the config schema with required fields (project name, user name, assign-to-self boolean, TACT tag) and sensible optional fields (default PM tool, default team/project IDs, label mapping overrides, backlog/todo filters). Add loader + validation logic, document defaults and precedence, and include a sample config in docs.",
+        "testStrategy": "Verify config parsing loads values, falls back to defaults when omitted, and surfaces clear validation errors for invalid files.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": [],
+        "updatedAt": "2025-12-26T23:29:44.000Z",
+        "linearIssueId": "4391a17d-aa9b-4d10-bad1-65db7e3d812d",
+        "linearIdentifier": "TAC-48"
+      },
+      {
+        "id": "24",
+        "title": "Add backlog/todo fetch commands for PM tools",
+        "description": "Enable fetching backlog/todo tasks from PM tools with two modes: all tasks and only tasks assigned to the current user.",
+        "details": "Add command docs + skill logic for Linear/Jira/Asana to list backlog/todo issues, filter by assignee when requested, and map statuses to Task Master status previews. Include pagination handling and clarify how to use assign-to-self from config if provided.",
+        "testStrategy": "Exercise each PM tool fetch flow (all vs assigned) and confirm the returned task list matches expected filters and status mappings.",
+        "priority": "medium",
+        "dependencies": [
+          "23"
+        ],
+        "status": "pending",
+        "subtasks": [],
+        "updatedAt": "2025-12-26T23:29:44.000Z",
+        "linearIssueId": "8851e32d-14e0-4a50-a903-4f38a57f0de6",
+        "linearIdentifier": "TAC-49"
+      },
+      {
+        "id": "25",
+        "title": "Add backlog/todo pull into Task Master",
+        "description": "Create Task Master tasks from PM backlog/todo items (all or assigned-only) using PM metadata.",
+        "details": "Implement pull workflows that create new Task Master tasks from fetched PM items, store PM IDs in task metadata, and de-duplicate by existing metadata. Provide separate commands for pull-all vs pull-assigned and document how tags/assignee defaults come from `.tact/config.toml`.",
+        "testStrategy": "Pull from each PM tool and confirm new Task Master tasks are created with metadata, duplicates are skipped, and filtering works for assigned-only pulls.",
+        "priority": "medium",
+        "dependencies": [
+          "23",
+          "24"
+        ],
+        "status": "pending",
+        "subtasks": [],
+        "updatedAt": "2025-12-26T23:29:44.000Z",
+        "linearIssueId": "68ed717d-8ee8-454e-9dab-4f29c8d06a71",
+        "linearIdentifier": "TAC-50"
       }
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2025-12-26T18:50:03.107Z",
-      "taskCount": 10,
+      "lastModified": "2025-12-26T23:29:44.000Z",
+      "taskCount": 13,
       "completedCount": 10,
       "tags": [
         "master"
