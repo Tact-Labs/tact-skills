@@ -137,11 +137,11 @@ Store both for flexibility, but prefer `jiraKey` for API calls as it's more read
 ## Automatic Sync Triggers
 
 This skill should be invoked automatically when:
-- `/tm:to-in-progress` is called - transition task to "In Progress"
-- `/tm:to-done` is called - transition task to "Done"
-- `/tm:to-pending` is called - transition task to "To Do" (if available)
-- `/tm:to-review` is called - transition task to "In Review"
-- `/tm:to-cancelled` is called - transition task to "Cancelled"
+- `/start-task <id>` is called - mark task in-progress and transition Jira issue
+- `/complete-task <id>` is called - mark task done and transition Jira issue
+- `/review-task <id>` is called - mark task review and transition Jira issue
+- `/cancel-task <id>` is called - mark task cancelled and transition Jira issue
+- `/sync` or `/sync-task <id>` is called - sync Jira to current Task Master status
 
 ## Manual Sync Command
 

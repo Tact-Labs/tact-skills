@@ -11,7 +11,7 @@ TACT (Task Automation for Claude Tools) provides a collection of Claude Code ski
 | PM Tool | Task Master | Status |
 |---------|-------------|--------|
 | Linear  | ✅          | Ready  |
-| Jira    | 🚧          | -      |
+| Jira    | ✅          | Ready  |
 | Asana   | 🚧          | -      |
 
 ## Quick Start
@@ -36,7 +36,14 @@ tact-skills/
     │       └── skills/
     │           ├── SKILL.md
     │           └── references/
-    ├── jira/                     # (Planned)
+    ├── jira/
+    │   ├── README.md              # Jira plugin setup
+    │   └── taskmaster-sync/       # Jira + Task Master skill
+    │       ├── README.md          # Skill usage and commands
+    │       ├── commands/          # Slash command definitions
+    │       └── skills/
+    │           ├── SKILL.md
+    │           └── references/
     └── asana/                    # (Planned)
 ```
 
@@ -47,6 +54,12 @@ tact-skills/
 - [taskmaster-sync](skills/linear/taskmaster-sync/) - Sync Task Master tasks to Linear
 
 Setup: [skills/linear/README.md](skills/linear/README.md)
+
+### Jira
+
+- [taskmaster-sync](skills/jira/taskmaster-sync/) - Sync Task Master tasks to Jira
+
+Setup: [skills/jira/README.md](skills/jira/README.md)
 
 ## How It Works
 
