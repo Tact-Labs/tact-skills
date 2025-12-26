@@ -1,10 +1,33 @@
 # Asana Integration
 
-Setup instructions for connecting Asana to Claude Code.
+Setup instructions for connecting Asana to Claude Code via the Asana MCP plugin.
 
-## Installation Options
+## Overview
 
-### Option 1: Asana's Official MCP Server (Recommended)
+The Asana MCP plugin enables Claude Code to interact with your Asana workspace, allowing you to:
+- Create, update, and manage tasks
+- Sync task statuses between Task Master and Asana
+- Query projects, workspaces, and sections
+- Automate task management through TACT skills
+
+## Prerequisites
+
+- [Claude Code](https://claude.com/code) installed
+- An [Asana](https://asana.com) account with an active workspace
+
+## Installation
+
+### Option 1: Plugin Marketplace (Recommended)
+
+In Claude Code, run:
+
+```
+/plugin
+```
+
+Search for **"asana"** and install the Asana plugin. Follow the prompts to connect your Asana workspace via OAuth.
+
+### Option 2: Official MCP Server (SSE)
 
 Use Asana's official MCP server with OAuth authentication:
 
@@ -14,26 +37,71 @@ claude mcp add --transport sse asana https://mcp.asana.com/sse
 
 When prompted, authenticate with your Asana account. No Personal Access Token required.
 
-### Option 2: Third-Party MCP Server (Personal Access Token)
+### Option 3: Manual MCP Configuration (Personal Access Token)
 
-For more control or self-hosted setups, use the community MCP server:
+For more control or self-hosted setups, add the community MCP server to your project's `.mcp.json`:
 
-```bash
-claude mcp add asana -e ASANA_ACCESS_TOKEN=<TOKEN> -- npx -y @roychri/mcp-server-asana
+```json
+{
+  "mcpServers": {
+    "asana": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@roychri/mcp-server-asana"],
+      "env": {
+        "ASANA_ACCESS_TOKEN": "your-token-here"
+      }
+    }
+  }
+}
 ```
 
-Replace `<TOKEN>` with your Personal Access Token (see below).
-
-## Getting a Personal Access Token
-
-If using Option 2:
+#### Generating a Personal Access Token
 
 1. Go to [Asana Developer Console](https://app.asana.com/0/my-apps)
 2. Click **Create new token**
-3. Give it a descriptive name (e.g., "Claude Code Integration")
+3. Give it a descriptive name (e.g., "Claude Code MCP")
 4. Copy the token immediately (it won't be shown again)
 
 See [Asana's PAT documentation](https://developers.asana.com/docs/personal-access-token) for details.
+
+#### Security Best Practices
+
+- Never commit API tokens to version control
+- Use environment variables or a `.env` file:
+  ```bash
+  # .env (add to .gitignore)
+  ASANA_ACCESS_TOKEN=your-token-here
+  ```
+- Consider using different tokens for development and production workspaces
+
+## Verify Connection
+
+After installation, verify the connection by listing your workspaces.
+
+### Using Claude Code
+
+Ask Claude to list your workspaces:
+
+```
+List my Asana workspaces
+```
+
+Or search for a project:
+
+```
+Search for Asana projects containing "marketing"
+```
+
+### Using TACT Skills
+
+If you have an Asana skill installed, run:
+
+```
+/check-connection
+```
+
+This verifies both the Asana MCP connection and any skill-specific configuration.
 
 ## Finding Workspace and Project IDs
 
@@ -49,20 +117,6 @@ See [Asana's PAT documentation](https://developers.asana.com/docs/personal-acces
 1. Open the project in Asana
 2. The URL will be: `https://app.asana.com/0/<WORKSPACE_ID>/<PROJECT_ID>`
 3. Or ask Claude: "Search for projects named [project-name]"
-
-## Verify Connection
-
-After installation, verify the connection:
-
-```
-List my Asana workspaces
-```
-
-Or search for a project:
-
-```
-Search for Asana projects containing "marketing"
-```
 
 ## Status Mapping
 
@@ -86,22 +140,44 @@ See [docs/status-mapping.md](../../docs/status-mapping.md) for the full mapping 
 
 ## Configuration Options
 
-### Read-Only Mode (Third-Party Server)
+### Read-Only Mode (Manual Configuration)
 
 To prevent accidental modifications, set read-only mode:
-
-```bash
-claude mcp add asana -e ASANA_ACCESS_TOKEN=<TOKEN> -e READ_ONLY_MODE=true -- npx -y @roychri/mcp-server-asana
-```
-
-### Manual Configuration
-
-Add to your `.mcp.json` for project-specific configuration:
 
 ```json
 {
   "mcpServers": {
     "asana": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@roychri/mcp-server-asana"],
+      "env": {
+        "ASANA_ACCESS_TOKEN": "your-token-here",
+        "READ_ONLY_MODE": "true"
+      }
+    }
+  }
+}
+```
+
+## Sample Configuration
+
+Here's a complete `.mcp.json` with both Task Master and Asana:
+
+```json
+{
+  "mcpServers": {
+    "task-master-ai": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "task-master-ai"],
+      "env": {
+        "TASK_MASTER_TOOLS": "core",
+        "ANTHROPIC_API_KEY": "sk-ant-..."
+      }
+    },
+    "asana": {
+      "type": "stdio",
       "command": "npx",
       "args": ["-y", "@roychri/mcp-server-asana"],
       "env": {
@@ -112,7 +188,7 @@ Add to your `.mcp.json` for project-specific configuration:
 }
 ```
 
-## Available Skills
+## Available TACT Skills
 
 | Skill | Description |
 |-------|-------------|
@@ -120,7 +196,16 @@ Add to your `.mcp.json` for project-specific configuration:
 
 ## Troubleshooting
 
-### "Authentication failed" (Official Server)
+### "Asana workspace not connected"
+
+The Asana plugin is not configured or authenticated:
+
+1. Run `/plugin` and check if Asana is installed
+2. If installed, re-authenticate by removing and re-adding the plugin
+3. For manual config, verify your token is valid at [Asana Developer Console](https://app.asana.com/0/my-apps)
+4. Run `/check-connection` to diagnose
+
+### "Authentication failed" (Official SSE Server)
 
 OAuth authentication issues:
 
@@ -129,7 +214,7 @@ OAuth authentication issues:
 3. Re-add the connection and authenticate again
 4. If you see "Client not found", delete `~/.mcp-auth` and retry
 
-### "Invalid token" (Third-Party Server)
+### "Invalid token" (Manual Configuration)
 
 Personal Access Token issues:
 
@@ -160,8 +245,18 @@ Asana has API rate limits. If you encounter throttling:
 2. Reduce the frequency of API calls
 3. Consider batching operations where possible
 
+### MCP Server Not Starting
+
+If the Asana MCP server fails to start:
+
+1. Ensure Node.js 18+ is installed: `node --version`
+2. Clear npm cache: `npm cache clean --force`
+3. Try running manually: `npx @roychri/mcp-server-asana`
+4. Check for port conflicts or firewall issues
+
 ## Resources
 
 - [Asana MCP Server Documentation](https://developers.asana.com/docs/using-asanas-mcp-server)
 - [Asana API Reference](https://developers.asana.com/reference)
 - [Third-Party MCP Server (roychri)](https://github.com/roychri/mcp-server-asana)
+- [MCP (Model Context Protocol) Documentation](https://modelcontextprotocol.io)
