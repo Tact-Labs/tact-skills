@@ -1,34 +1,58 @@
 # Jira Integration
 
-Setup instructions for connecting Jira to Claude Code using MCP.
+Setup instructions for connecting Jira to Claude Code.
 
-## MCP Server Options
+## Installation
 
-Two primary options are available:
+In Claude Code, run:
+
+```
+/plugin
+```
+
+Search for **"atlassian"** and install the Atlassian plugin. Follow the prompts to connect your Jira (and Confluence) workspace.
+
+## Verify Connection
+
+After installation, verify the connection by asking Claude to list your projects:
+
+```
+List my Jira projects
+```
+
+Or search for issues:
+
+```
+Search for open issues assigned to me in Jira
+```
+
+## Alternative: Manual MCP Configuration
+
+If you prefer manual configuration or need Server/Data Center support, two MCP server options are available:
 
 | Option | Best For | Auth Method |
 |--------|----------|-------------|
 | [Official Atlassian MCP](https://github.com/atlassian/atlassian-mcp-server) | Atlassian Cloud users | OAuth 2.1 |
 | [mcp-atlassian (sooperset)](https://github.com/sooperset/mcp-atlassian) | Cloud or Server/Data Center | API Token, PAT, or OAuth 2.0 |
 
-The community `mcp-atlassian` server offers more tools including `jira_transition_issue` for status management, making it the recommended choice for TACT skills.
+The community `mcp-atlassian` server offers more tools including `jira_transition_issue` for status management.
 
-## Installation (mcp-atlassian)
+### Manual Setup (mcp-atlassian)
 
-### Prerequisites
+#### Prerequisites
 
 - Docker installed and running
 - Jira Cloud URL (e.g., `https://your-company.atlassian.net`)
 - Atlassian API token
 
-### Step 1: Generate API Token
+#### Step 1: Generate API Token
 
 1. Go to [Atlassian API Tokens](https://id.atlassian.com/manage-profile/security/api-tokens)
 2. Click **Create API token**
 3. Give it a label (e.g., "Claude Code MCP")
 4. Copy the generated token immediately (you won't see it again)
 
-### Step 2: Configure MCP
+#### Step 2: Configure MCP
 
 Add to your `.mcp.json` file:
 
@@ -54,18 +78,58 @@ Add to your `.mcp.json` file:
 }
 ```
 
-### Step 3: Verify Connection
+#### Step 3: Restart Claude Code
 
-After configuring, verify the connection by asking Claude to list your projects:
+Restart Claude Code to load the new MCP server configuration.
 
+### Manual Setup (Official Atlassian MCP)
+
+For a simpler OAuth-based setup with Atlassian Cloud (no Docker required):
+
+```json
+{
+  "mcpServers": {
+    "atlassian": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.atlassian.com/v1/sse"]
+    }
+  }
+}
 ```
-List my Jira projects
+
+Run the command once manually to complete OAuth authentication:
+```bash
+npx -y mcp-remote https://mcp.atlassian.com/v1/sse
 ```
 
-Or search for issues:
+This opens a browser for Atlassian login and permission approval.
 
-```
-Search for open issues assigned to me in Jira
+### Jira Server/Data Center
+
+For on-premises Jira, use Personal Access Tokens (PAT) with mcp-atlassian:
+
+1. Go to your Jira profile → **Personal Access Tokens**
+2. Create a new token with appropriate permissions
+3. Configure with PAT instead of API token:
+
+```json
+{
+  "mcpServers": {
+    "jira": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "JIRA_URL",
+        "-e", "JIRA_PERSONAL_TOKEN",
+        "ghcr.io/sooperset/mcp-atlassian:latest"
+      ],
+      "env": {
+        "JIRA_URL": "https://jira.your-company.com",
+        "JIRA_PERSONAL_TOKEN": "your-personal-access-token"
+      }
+    }
+  }
+}
 ```
 
 ## Available Tools
@@ -121,56 +185,6 @@ See [docs/status-mapping.md](../../docs/status-mapping.md) for canonical status 
 | `cancelled` | "Cancel" or "Won't Do" |
 
 **Note:** Transition names vary by project workflow. Always fetch available transitions first.
-
-## Alternative: Official Atlassian MCP
-
-For a simpler OAuth-based setup with Atlassian Cloud:
-
-```json
-{
-  "mcpServers": {
-    "atlassian": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.atlassian.com/v1/sse"]
-    }
-  }
-}
-```
-
-Run the command once manually to complete OAuth authentication:
-```bash
-npx -y mcp-remote https://mcp.atlassian.com/v1/sse
-```
-
-This opens a browser for Atlassian login and permission approval.
-
-## Jira Server/Data Center
-
-For on-premises Jira, use Personal Access Tokens (PAT):
-
-1. Go to your Jira profile → **Personal Access Tokens**
-2. Create a new token with appropriate permissions
-3. Configure with PAT instead of API token:
-
-```json
-{
-  "mcpServers": {
-    "jira": {
-      "command": "docker",
-      "args": [
-        "run", "-i", "--rm",
-        "-e", "JIRA_URL",
-        "-e", "JIRA_PERSONAL_TOKEN",
-        "ghcr.io/sooperset/mcp-atlassian:latest"
-      ],
-      "env": {
-        "JIRA_URL": "https://jira.your-company.com",
-        "JIRA_PERSONAL_TOKEN": "your-personal-access-token"
-      }
-    }
-  }
-}
-```
 
 ## Troubleshooting
 
