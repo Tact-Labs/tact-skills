@@ -34,7 +34,7 @@ Standard Jira Software projects typically have:
 Always fetch transitions before attempting a status change:
 
 ```bash
-mcp-cli call jira/jira_get_transitions '{"issue_key": "PROJ-123"}'
+mcp-cli call atlassian/jira_get_transitions '{"issue_key": "PROJ-123"}'
 ```
 
 Response structure:
@@ -98,7 +98,7 @@ For subtasks:
 - Requires parent issue key
 
 ```bash
-mcp-cli call jira/jira_create_issue '{
+mcp-cli call atlassian/jira_create_issue '{
   "project_key": "PROJ",
   "summary": "Subtask title",
   "issue_type": "Sub-task",

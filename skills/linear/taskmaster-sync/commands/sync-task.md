@@ -8,14 +8,14 @@ Sync a specific Task Master task to Linear.
 
 1. **Verify Linear connection**:
 ```bash
-mcp-cli call plugin_linear_linear/list_teams '{}'
+mcp-cli call linear/list_teams '{}'
 ```
 
 2. **Read task** from `.taskmaster/tasks/tasks.json` with ID $ARGUMENTS
 
 3. **Get workflow states**:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_statuses '{"team": "<team-name>"}'
+mcp-cli call linear/list_issue_statuses '{"team": "<team-name>"}'
 ```
 
 4. **Map task status to Linear state**:

@@ -11,10 +11,18 @@ This skill synchronizes Task Master tasks (`.taskmaster/tasks/tasks.json`) with 
 
 The Linear MCP plugin must be connected. Verify connection by listing teams:
 ```bash
-mcp-cli call plugin_linear_linear/list_teams '{}'
+mcp-cli call linear/list_teams '{}'
 ```
 
 If this fails, the user needs to configure the Linear plugin.
+
+## Codex Usage Examples
+
+Use the skill name directly or describe the task:
+
+- `$linear-taskmaster-sync sync all tasks to Linear`
+- `$linear-taskmaster-sync sync task 12`
+- "Check the Linear connection for Task Master sync"
 
 ## Status Mapping
 
@@ -37,7 +45,7 @@ See `references/status-mapping.md` for details on handling edge cases.
 
 Before any sync operation, verify the connection:
 ```bash
-mcp-cli call plugin_linear_linear/list_teams '{}'
+mcp-cli call linear/list_teams '{}'
 ```
 
 If this returns teams, the connection is active. Store the team name for subsequent operations.
@@ -46,19 +54,19 @@ If this returns teams, the connection is active. Store the team name for subsequ
 
 Check if the "TACT" label exists:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "TACT"}'
+mcp-cli call linear/list_issue_labels '{"name": "TACT"}'
 ```
 
 If not found, create it:
 ```bash
-mcp-cli call plugin_linear_linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
+mcp-cli call linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
 ```
 
 ### 3. Get Available Statuses
 
 Fetch the team's workflow states to ensure correct state mapping:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_statuses '{"team": "<team-name>"}'
+mcp-cli call linear/list_issue_statuses '{"team": "<team-name>"}'
 ```
 
 ### 4. Sync a Single Task
@@ -69,11 +77,11 @@ When a task status changes:
 2. Check if the task already has a Linear issue (stored in task metadata as `linearIssueId`)
 3. If no Linear issue exists, create one:
 ```bash
-mcp-cli call plugin_linear_linear/create_issue '{"title": "<task-title>", "description": "<task-description>", "team": "<team>", "labels": ["TACT"], "state": "<mapped-state>"}'
+mcp-cli call linear/create_issue '{"title": "<task-title>", "description": "<task-description>", "team": "<team>", "labels": ["TACT"], "state": "<mapped-state>"}'
 ```
 4. If Linear issue exists, update it:
 ```bash
-mcp-cli call plugin_linear_linear/update_issue '{"id": "<linear-issue-id>", "state": "<mapped-state>"}'
+mcp-cli call linear/update_issue '{"id": "<linear-issue-id>", "state": "<mapped-state>"}'
 ```
 5. Store the Linear issue ID back in the task's metadata
 

@@ -6,7 +6,7 @@ Sync all Task Master tasks to the connected Linear workspace with TACT label.
 
 First verify Linear connection:
 ```bash
-mcp-cli call plugin_linear_linear/list_teams '{}'
+mcp-cli call linear/list_teams '{}'
 ```
 
 If no teams returned, inform user: "Linear workspace not connected. Please configure the Linear MCP plugin."
@@ -17,16 +17,16 @@ If no teams returned, inform user: "Linear workspace not connected. Please confi
 
 2. **Get workflow states**:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_statuses '{"team": "<team-name>"}'
+mcp-cli call linear/list_issue_statuses '{"team": "<team-name>"}'
 ```
 
 3. **Ensure TACT label exists**:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "TACT"}'
+mcp-cli call linear/list_issue_labels '{"name": "TACT"}'
 ```
 If not found:
 ```bash
-mcp-cli call plugin_linear_linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
+mcp-cli call linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
 ```
 
 4. **Read tasks** from `.taskmaster/tasks/tasks.json`

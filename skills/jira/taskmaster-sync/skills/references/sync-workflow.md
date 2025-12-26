@@ -5,7 +5,7 @@
 ### Step 1: Verify Jira Connection
 
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 
 Expected response includes project data. Extract and store the project key.
@@ -17,7 +17,7 @@ If no projects returned, inform user:
 
 Ask user or detect the project key:
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 
 Store the project key (e.g., "PROJ") for creating new issues.
@@ -26,7 +26,7 @@ Store the project key (e.g., "PROJ") for creating new issues.
 
 Check if the "TACT" label exists in the project:
 ```bash
-mcp-cli call jira/jira_search '{"jql": "project = PROJ AND labels = TACT", "max_results": 1}'
+mcp-cli call atlassian/jira_search '{"jql": "project = PROJ AND labels = TACT", "max_results": 1}'
 ```
 
 If no issues found with TACT label, the label will be created automatically when the first issue is synced.
@@ -66,7 +66,7 @@ For each task:
 **If `jiraIssueId` is missing or null (new task):**
 
 ```bash
-mcp-cli call jira/jira_create_issue - <<'EOF'
+mcp-cli call atlassian/jira_create_issue - <<'EOF'
 {
   "project_key": "PROJ",
   "summary": "<task.title>",
@@ -85,12 +85,12 @@ Extract `id` and `key` from response and store in task:
 
 First, get available transitions:
 ```bash
-mcp-cli call jira/jira_get_transitions '{"issue_key": "<task.jiraKey>"}'
+mcp-cli call atlassian/jira_get_transitions '{"issue_key": "<task.jiraKey>"}'
 ```
 
 Find the transition matching the target status, then execute:
 ```bash
-mcp-cli call jira/jira_transition_issue - <<'EOF'
+mcp-cli call atlassian/jira_transition_issue - <<'EOF'
 {
   "issue_key": "<task.jiraKey>",
   "transition": "<transition-name-or-id>"
@@ -142,7 +142,7 @@ Algorithm:
 Subtasks can be synced as Jira sub-tasks:
 
 ```bash
-mcp-cli call jira/jira_create_issue - <<'EOF'
+mcp-cli call atlassian/jira_create_issue - <<'EOF'
 {
   "project_key": "PROJ",
   "summary": "<subtask.title>",

@@ -1,6 +1,6 @@
 # TACT Skills
 
-Claude Code skills for syncing spec-driven development tools with project management platforms.
+Claude Code and Codex skills for syncing spec-driven development tools with project management platforms.
 
 ## Overview
 
@@ -9,43 +9,24 @@ TACT (Task Automation for Claude Tools) provides a collection of Claude Code ski
 ## Compatibility Matrix
 
 | PM Tool | Task Master | Status |
-|---------|-------------|--------|
+| ------- | ----------- | ------ |
 | Linear  | ✅          | Ready  |
 | Jira    | ✅          | Ready  |
-| Asana   | 🚧          | -      |
+| Asana   | ✅          | Ready  |
+
+## Agent Compatibility Matrix
+
+| PM Tool | Claude Code | Codex |
+| ------- | ----------- | ----- |
+| Linear  | ✅          | ✅    |
+| Jira    | ✅          | ❌    |
+| Asana   | ✅          | ❌    |
+
+Codex MCP support is currently limited to Linear for this repo.
 
 ## Quick Start
 
 See [Getting Started](docs/getting-started.md) for installation instructions.
-
-## Project Structure
-
-```
-tact-skills/
-├── README.md
-├── docs/
-│   ├── getting-started.md        # Skill installation guide
-│   ├── status-mapping.md         # Cross-platform status mapping
-│   └── taskmaster-setup.md       # Task Master setup reference
-└── skills/
-    ├── linear/
-    │   ├── README.md             # Linear plugin setup
-    │   └── taskmaster-sync/      # Linear + Task Master skill
-    │       ├── README.md         # Skill usage and commands
-    │       ├── commands/         # Slash command definitions
-    │       └── skills/
-    │           ├── SKILL.md
-    │           └── references/
-    ├── jira/
-    │   ├── README.md              # Jira plugin setup
-    │   └── taskmaster-sync/       # Jira + Task Master skill
-    │       ├── README.md          # Skill usage and commands
-    │       ├── commands/          # Slash command definitions
-    │       └── skills/
-    │           ├── SKILL.md
-    │           └── references/
-    └── asana/                    # (Planned)
-```
 
 ## Available Skills
 
@@ -61,6 +42,12 @@ Setup: [skills/linear/README.md](skills/linear/README.md)
 
 Setup: [skills/jira/README.md](skills/jira/README.md)
 
+### Asana
+
+- [taskmaster-sync](skills/asana/taskmaster-sync/) - Sync Task Master tasks to Asana
+
+Setup: [skills/asana/README.md](skills/asana/README.md)
+
 ## How It Works
 
 1. **Task status changes** in your spec-driven dev tool
@@ -74,18 +61,18 @@ See [docs/status-mapping.md](docs/status-mapping.md) for cross-platform status m
 
 ## Documentation
 
-- [Getting Started](docs/getting-started.md) - Install skills into your project
+- [Getting Started](docs/getting-started.md) - Add skills into your project
 - [Status Mapping](docs/status-mapping.md) - Cross-platform status reference
 - [Task Master Setup](docs/taskmaster-setup.md) - Task Master installation
 
 ## Contributing
 
-To add support for a new PM tool:
+To add support for a new PM tool or spec-driven tool:
 
-1. Create `skills/<pm-tool>/README.md` with plugin setup instructions
-2. Create `skills/<pm-tool>/taskmaster-sync/` following the Linear example
-3. Add troubleshooting to the appropriate README files
-4. Update this README's compatibility matrix
+1. Create `skills/<pm-tool>/README.md` with MCP setup instructions
+2. Create `skills/<pm-tool>/<spec-tool>-sync/` following an existing example
+3. Add troubleshooting notes to the appropriate README files
+4. Update this README's compatibility matrix and available skills list
 
 ## License
 

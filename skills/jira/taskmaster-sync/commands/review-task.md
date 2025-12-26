@@ -13,7 +13,7 @@ task-master set-status --id=$ARGUMENTS --status=review
 
 2. **Verify Jira connection**:
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 If not connected, warn but continue.
 
@@ -35,7 +35,7 @@ If not connected, warn but continue.
 6. **If falling back (no review transition found)**:
    - Add a Jira comment noting the Task Master status:
 ```bash
-mcp-cli call jira/jira_add_comment - <<'EOF'
+mcp-cli call atlassian/jira_add_comment - <<'EOF'
 {
   "issue_key": "<task.jiraKey>",
   "comment": "Task Master status set to review; no Jira 'In Review' transition found, left in closest state."

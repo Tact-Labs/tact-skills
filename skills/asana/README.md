@@ -1,10 +1,10 @@
 # Asana Integration
 
-Setup instructions for connecting Asana to Claude Code via the Asana MCP plugin.
+Setup instructions for connecting Asana to Claude Code via MCP.
 
 ## Overview
 
-The Asana MCP plugin enables Claude Code to interact with your Asana workspace, allowing you to:
+The Asana MCP server enables Claude Code to interact with your Asana workspace, allowing you to:
 - Create, update, and manage tasks
 - Sync task statuses between Task Master and Asana
 - Query projects, workspaces, and sections
@@ -17,7 +17,7 @@ The Asana MCP plugin enables Claude Code to interact with your Asana workspace, 
 
 ## Installation
 
-### Option 1: Plugin Marketplace (Recommended)
+### Option 1: Claude Code Plugin Marketplace (Recommended)
 
 In Claude Code, run:
 
@@ -39,7 +39,8 @@ When prompted, authenticate with your Asana account. No Personal Access Token re
 
 ### Option 3: Manual MCP Configuration (Personal Access Token)
 
-For more control or self-hosted setups, add the community MCP server to your project's `.mcp.json`:
+For more control or self-hosted setups, add the community MCP server to your project's `.mcp.json`.
+Use the `asana` server name to match the skill commands:
 
 ```json
 {

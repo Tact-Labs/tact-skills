@@ -6,7 +6,7 @@ Verify that the Jira MCP plugin is connected and ready for syncing.
 
 1. **Check connection**:
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 
 2. **If projects returned**:
@@ -20,6 +20,6 @@ mcp-cli call jira/jira_get_all_projects '{}'
    - Ask user for an issue key (e.g., `PROJ-123`)
    - Run:
 ```bash
-mcp-cli call jira/jira_get_transitions '{"issue_key": "PROJ-123"}'
+mcp-cli call atlassian/jira_get_transitions '{"issue_key": "PROJ-123"}'
 ```
    - If transitions returned: "Transitions available; Jira workflow transitions supported."

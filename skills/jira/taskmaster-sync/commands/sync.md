@@ -6,7 +6,7 @@ Sync all Task Master tasks to the connected Jira workspace (label `TACT`) using 
 
 First verify Jira connection:
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 
 If no projects returned, inform user: "Jira workspace not connected. Please configure the Jira MCP plugin."
@@ -26,13 +26,13 @@ If no projects returned, inform user: "Jira workspace not connected. Please conf
    - Determine target Jira status from Task Master status (see `/sync-task` mapping).
    - Get current Jira status via:
 ```bash
-mcp-cli call jira/jira_get_issue '{"issue_key": "<task.jiraKey>"}'
+mcp-cli call atlassian/jira_get_issue '{"issue_key": "<task.jiraKey>"}'
 ```
    - If already matches target, skip.
    - Else fetch transitions and execute best match:
 ```bash
-mcp-cli call jira/jira_get_transitions '{"issue_key": "<task.jiraKey>"}'
-mcp-cli call jira/jira_transition_issue '{"issue_key": "<task.jiraKey>", "transition": "<transition-id-or-name>"}'
+mcp-cli call atlassian/jira_get_transitions '{"issue_key": "<task.jiraKey>"}'
+mcp-cli call atlassian/jira_transition_issue '{"issue_key": "<task.jiraKey>", "transition": "<transition-id-or-name>"}'
 ```
    - If direct transition is unavailable, attempt a short multi-step path (max 2 transitions) and otherwise record as skipped with available options.
 

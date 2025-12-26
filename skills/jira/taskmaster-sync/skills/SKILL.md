@@ -22,7 +22,7 @@ Search for **"atlassian"** and install the Atlassian plugin.
 
 Verify connection by listing projects:
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 
 If this fails, the user needs to configure the Jira MCP server. See `skills/jira/README.md` for setup instructions.
@@ -39,7 +39,7 @@ Unlike Linear which allows direct status updates, **Jira uses workflow transitio
 
 Before changing status, always get available transitions:
 ```bash
-mcp-cli call jira/jira_get_transitions '{"issue_key": "PROJ-123"}'
+mcp-cli call atlassian/jira_get_transitions '{"issue_key": "PROJ-123"}'
 ```
 
 This returns only the transitions valid from the current issue state.
@@ -67,7 +67,7 @@ See `references/status-mapping.md` for details on handling edge cases.
 
 Before any sync operation, verify the connection:
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 
 If this returns projects, the connection is active. Store the project key for subsequent operations.
@@ -76,7 +76,7 @@ If this returns projects, the connection is active. Store the project key for su
 
 Fetch the available transitions for an issue:
 ```bash
-mcp-cli call jira/jira_get_transitions '{"issue_key": "PROJ-123"}'
+mcp-cli call atlassian/jira_get_transitions '{"issue_key": "PROJ-123"}'
 ```
 
 This returns transitions like:
@@ -95,12 +95,12 @@ When a task status changes:
 2. Check if the task already has a Jira issue (stored in task metadata as `jiraIssueId` and `jiraKey`)
 3. If no Jira issue exists, create one:
 ```bash
-mcp-cli call jira/jira_create_issue '{"project_key": "PROJ", "summary": "<task-title>", "description": "<task-description>", "issue_type": "Task"}'
+mcp-cli call atlassian/jira_create_issue '{"project_key": "PROJ", "summary": "<task-title>", "description": "<task-description>", "issue_type": "Task"}'
 ```
 4. If Jira issue exists, get available transitions and execute the appropriate one:
 ```bash
-mcp-cli call jira/jira_get_transitions '{"issue_key": "<jira-key>"}'
-mcp-cli call jira/jira_transition_issue '{"issue_key": "<jira-key>", "transition": "<transition-name-or-id>"}'
+mcp-cli call atlassian/jira_get_transitions '{"issue_key": "<jira-key>"}'
+mcp-cli call atlassian/jira_transition_issue '{"issue_key": "<jira-key>", "transition": "<transition-name-or-id>"}'
 ```
 5. Store the Jira issue ID and key back in the task's metadata
 

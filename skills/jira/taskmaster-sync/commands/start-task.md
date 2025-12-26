@@ -13,7 +13,7 @@ task-master set-status --id=$ARGUMENTS --status=in-progress
 
 2. **Verify Jira connection**:
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 If not connected, warn but continue (Task Master status was already changed).
 
@@ -27,7 +27,7 @@ If not connected, warn but continue (Task Master status was already changed).
 5. **Ensure Jira issue exists**:
    - If task has no `jiraKey`: create an issue with label `TACT`:
 ```bash
-mcp-cli call jira/jira_create_issue - <<'EOF'
+mcp-cli call atlassian/jira_create_issue - <<'EOF'
 {
   "project_key": "PROJ",
   "summary": "<task.title>",
@@ -42,13 +42,13 @@ EOF
 6. **Transition Jira issue to "In Progress"**:
    - Get current issue status:
 ```bash
-mcp-cli call jira/jira_get_issue '{"issue_key": "<task.jiraKey>"}'
+mcp-cli call atlassian/jira_get_issue '{"issue_key": "<task.jiraKey>"}'
 ```
    - If already "In Progress" (case-insensitive), skip.
    - Else, fetch transitions and execute the best match:
 ```bash
-mcp-cli call jira/jira_get_transitions '{"issue_key": "<task.jiraKey>"}'
-mcp-cli call jira/jira_transition_issue - <<'EOF'
+mcp-cli call atlassian/jira_get_transitions '{"issue_key": "<task.jiraKey>"}'
+mcp-cli call atlassian/jira_transition_issue - <<'EOF'
 {
   "issue_key": "<task.jiraKey>",
   "transition": "<transition-id-or-name>"

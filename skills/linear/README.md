@@ -1,10 +1,10 @@
 # Linear Integration
 
-Setup instructions for connecting Linear to Claude Code via the Linear MCP plugin.
+Setup instructions for connecting Linear to Claude Code or Codex via MCP.
 
 ## Overview
 
-The Linear MCP plugin enables Claude Code to interact with your Linear workspace, allowing you to:
+The Linear MCP server enables Claude Code and Codex to interact with your Linear workspace, allowing you to:
 - Create, update, and manage issues
 - Sync task statuses between Task Master and Linear
 - Query projects, teams, and workflow states
@@ -12,12 +12,32 @@ The Linear MCP plugin enables Claude Code to interact with your Linear workspace
 
 ## Prerequisites
 
-- [Claude Code](https://claude.com/code) installed
+- [Claude Code](https://claude.com/code) or Codex installed
 - A [Linear](https://linear.app) account with an active workspace
 
 ## Installation
 
-### Option 1: Plugin Marketplace (Recommended)
+### Codex (OAuth via MCP CLI)
+
+In Codex, run:
+
+```bash
+codex mcp add linear --url https://mcp.linear.app/mcp
+```
+
+Enable the remote MCP client (one-time):
+```bash
+codex --enable rmcp_client
+```
+
+Log in with OAuth:
+```bash
+codex mcp login linear
+```
+
+Restart Codex after login.
+
+### Option 1: Claude Code Plugin Marketplace (Recommended)
 
 In Claude Code, run:
 
@@ -27,9 +47,11 @@ In Claude Code, run:
 
 Search for **"linear"** and install the Linear plugin. Follow the prompts to connect your Linear workspace via OAuth.
 
-### Option 2: Manual MCP Configuration
+### Option 2: Manual MCP Configuration (API Key)
 
-If you prefer manual configuration or need custom settings, add the Linear MCP server to your project's `.mcp.json`:
+If you prefer manual configuration or need custom settings, add the Linear MCP server to your project's `.mcp.json`.
+For Codex OAuth, use the MCP CLI flow above.
+Use the `linear` server name to match the skill commands:
 
 ```json
 {
@@ -90,7 +112,7 @@ Your Linear teams:
 Run the `list_teams` command directly:
 
 ```bash
-mcp-cli call plugin_linear_linear/list_teams '{}'
+mcp-cli call linear/list_teams '{}'
 ```
 
 Expected output:
@@ -110,7 +132,7 @@ This verifies both the Linear MCP connection and any skill-specific configuratio
 
 ## Available MCP Tools
 
-The Linear MCP plugin provides these tools:
+The Linear MCP server provides these tools:
 
 | Tool | Description |
 |------|-------------|
@@ -171,6 +193,18 @@ Here's a complete `.mcp.json` with both Task Master and Linear:
     }
   }
 }
+```
+
+## Codex Manual Configuration (API Key)
+
+Codex uses `$CODEX_HOME/config.toml` (default: `~/.codex/config.toml`). Use the same server name
+so the skill commands resolve correctly:
+
+```toml
+[mcp_servers.linear]
+command = "npx"
+args = ["-y", "@anthropic/mcp-server-linear"]
+env = { LINEAR_API_KEY = "lin_api_..." }
 ```
 
 ## Troubleshooting

@@ -2,7 +2,7 @@
 
 Setup instructions for connecting Jira to Claude Code.
 
-## Installation
+## Claude Code (Plugin Marketplace)
 
 In Claude Code, run:
 
@@ -54,12 +54,13 @@ The community `mcp-atlassian` server offers more tools including `jira_transitio
 
 #### Step 2: Configure MCP
 
-Add to your `.mcp.json` file:
+Add to your `.mcp.json` file. Use the `atlassian` server name so the skill commands resolve correctly:
 
 ```json
 {
   "mcpServers": {
-    "jira": {
+    "atlassian": {
+      "type": "stdio",
       "command": "docker",
       "args": [
         "run", "-i", "--rm",
@@ -84,12 +85,14 @@ Restart Claude Code to load the new MCP server configuration.
 
 ### Manual Setup (Official Atlassian MCP)
 
-For a simpler OAuth-based setup with Atlassian Cloud (no Docker required):
+For a simpler OAuth-based setup with Atlassian Cloud (no Docker required). Use the
+`atlassian` server name so the skill commands resolve correctly:
 
 ```json
 {
   "mcpServers": {
     "atlassian": {
+      "type": "stdio",
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://mcp.atlassian.com/v1/sse"]
     }
@@ -115,7 +118,8 @@ For on-premises Jira, use Personal Access Tokens (PAT) with mcp-atlassian:
 ```json
 {
   "mcpServers": {
-    "jira": {
+    "atlassian": {
+      "type": "stdio",
       "command": "docker",
       "args": [
         "run", "-i", "--rm",

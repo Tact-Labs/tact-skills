@@ -13,7 +13,7 @@ task-master set-status --id=$ARGUMENTS --status=done
 
 2. **Verify Linear connection**:
 ```bash
-mcp-cli call plugin_linear_linear/list_teams '{}'
+mcp-cli call linear/list_teams '{}'
 ```
 If not connected, warn but continue.
 

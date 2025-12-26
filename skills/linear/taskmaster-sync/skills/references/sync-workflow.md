@@ -5,7 +5,7 @@
 ### Step 1: Verify Linear Connection
 
 ```bash
-mcp-cli call plugin_linear_linear/list_teams '{}'
+mcp-cli call linear/list_teams '{}'
 ```
 
 Expected response includes team data. Extract and store the team name/ID.
@@ -18,7 +18,7 @@ If no teams returned, inform user:
 Fetch and cache the team's workflow states:
 
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_statuses '{"team": "<team-name>"}'
+mcp-cli call linear/list_issue_statuses '{"team": "<team-name>"}'
 ```
 
 Create a lookup map:
@@ -34,12 +34,12 @@ Canceled -> state-id-5
 
 Check for existing label:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "TACT"}'
+mcp-cli call linear/list_issue_labels '{"name": "TACT"}'
 ```
 
 If not found, create:
 ```bash
-mcp-cli call plugin_linear_linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
+mcp-cli call linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
 ```
 
 ### Step 4: Read Task Master Tasks
@@ -75,7 +75,7 @@ For each task:
 **If `linearIssueId` is missing or null (new task):**
 
 ```bash
-mcp-cli call plugin_linear_linear/create_issue - <<'EOF'
+mcp-cli call linear/create_issue - <<'EOF'
 {
   "title": "<task.title>",
   "description": "<task.description + task.details>",
@@ -91,7 +91,7 @@ Extract `id` and `identifier` from response and store in task.
 **If `linearIssueId` exists (update existing):**
 
 ```bash
-mcp-cli call plugin_linear_linear/update_issue - <<'EOF'
+mcp-cli call linear/update_issue - <<'EOF'
 {
   "id": "<task.linearIssueId>",
   "state": "<mapped-state-name>"
@@ -121,7 +121,7 @@ When agent changes task status via Task Master:
 Subtasks can be synced as sub-issues in Linear:
 
 ```bash
-mcp-cli call plugin_linear_linear/create_issue - <<'EOF'
+mcp-cli call linear/create_issue - <<'EOF'
 {
   "title": "<subtask.title>",
   "description": "<subtask.description>",

@@ -8,7 +8,7 @@ Sync a specific Task Master task to Jira (create issue if missing, then transiti
 
 1. **Verify Jira connection**:
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 
 2. **Read task** from `.taskmaster/tasks/tasks.json` with ID `$ARGUMENTS`

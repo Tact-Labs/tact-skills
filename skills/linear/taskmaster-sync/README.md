@@ -7,6 +7,25 @@ Synchronizes Task Master tasks with Linear issues.
 1. **Linear plugin** - See [Linear setup](../README.md)
 2. **Task Master** - See [Task Master setup](../../../docs/taskmaster-setup.md)
 
+## Codex Prompts
+
+Codex supports `/prompts:<name>`. To reuse the Claude command files as prompts, copy
+the command files into `$CODEX_HOME/prompts` (default: `~/.codex/prompts`):
+
+```bash
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/prompts"
+cp -r path/to/tact-skills/skills/linear/taskmaster-sync/commands/. \
+  "${CODEX_HOME:-$HOME/.codex}/prompts/"
+```
+
+You can then run:
+
+```
+/prompts:sync
+/prompts:sync-task
+/prompts:start-task
+```
+
 ## Commands
 
 | Command | Description |

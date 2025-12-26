@@ -6,7 +6,7 @@ Verify that the Linear MCP plugin is connected and ready for syncing.
 
 1. **Check connection**:
 ```bash
-mcp-cli call plugin_linear_linear/list_teams '{}'
+mcp-cli call linear/list_teams '{}'
 ```
 
 2. **If teams returned**:
@@ -18,7 +18,7 @@ mcp-cli call plugin_linear_linear/list_teams '{}'
 
 4. **Check for TACT label**:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "TACT"}'
+mcp-cli call linear/list_issue_labels '{"name": "TACT"}'
 ```
    - If found: "TACT label exists"
    - If not found: "TACT label will be created on first sync"

@@ -13,7 +13,7 @@ task-master set-status --id=$ARGUMENTS --status=done
 
 2. **Verify Jira connection**:
 ```bash
-mcp-cli call jira/jira_get_all_projects '{}'
+mcp-cli call atlassian/jira_get_all_projects '{}'
 ```
 If not connected, warn but continue.
 

@@ -27,7 +27,7 @@ The "Tact ai" Linear workspace has these states:
 Linear workflow states vary by team. Always fetch available states first:
 
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_statuses '{"team": "<team-name>"}'
+mcp-cli call linear/list_issue_statuses '{"team": "<team-name>"}'
 ```
 
 Response structure:
