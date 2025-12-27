@@ -16,9 +16,11 @@ npx @tact/skills --help
 
 ```bash
 # from your project root
-tact init --with-tact-config
+tact init
 tact add linear-taskmaster-sync --as taskmaster-sync
 ```
+
+`tact init` prompts for `.tact/config.toml` defaults (use `--no-tact-config` to skip).
 
 ### Codex CLI (global)
 

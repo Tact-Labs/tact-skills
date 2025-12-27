@@ -41,13 +41,25 @@ test("tact info --json returns details", () => {
   assert.ok(parsed.source.skillsDir.endsWith(path.join("skills", "linear", "taskmaster-sync", "skills")));
 });
 
-test("tact init creates claude directories", async () => {
+test("tact init creates claude directories and config", async () => {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "tact-skills-"));
   const res = runTact(["init", "--project-dir", tmp, "--json"]);
   assert.equal(res.code, 0);
 
   await assert.doesNotReject(fs.stat(path.join(tmp, ".claude", "skills")));
   await assert.doesNotReject(fs.stat(path.join(tmp, ".claude", "commands")));
+  const configPath = path.join(tmp, ".tact", "config.toml");
+  await assert.doesNotReject(fs.stat(configPath));
+  const configContents = await fs.readFile(configPath, "utf8");
+  assert.match(configContents, /\[tact\]/);
+});
+
+test("tact init --no-tact-config skips config creation", async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "tact-skills-"));
+  const res = runTact(["init", "--project-dir", tmp, "--no-tact-config", "--json"]);
+  assert.equal(res.code, 0);
+
+  await assert.rejects(fs.stat(path.join(tmp, ".tact", "config.toml")));
 });
 
 test("tact add installs skill into claude project", async () => {
@@ -114,4 +126,3 @@ test("unknown skill exits 2", () => {
   const res = runTact(["info", "nope"]);
   assert.equal(res.code, 2);
 });
-

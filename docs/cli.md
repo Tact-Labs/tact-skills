@@ -18,7 +18,7 @@ npx @tact/skills --help
 Claude Code (from your project root):
 
 ```bash
-tact init --with-tact-config
+tact init
 tact add linear-taskmaster-sync --as taskmaster-sync
 ```
 
@@ -85,7 +85,7 @@ add options:
 init options:
   --project-dir <dir>            Project root (default: .)
   --codex-home <dir>             Codex home (default: $CODEX_HOME or ~/.codex)
-  --with-tact-config             Create .tact/config.toml
+  --tact-config / --no-tact-config  Create .tact/config.toml (prompted; default: on for claude)
   --force                        Allow overwriting existing config
 ```
 
@@ -93,10 +93,11 @@ init options:
 
 - `--agent=claude` (default):
   - ensures `<project-dir>/.claude/skills/` and `<project-dir>/.claude/commands/`
-  - with `--with-tact-config`, copies `docs/examples/tact-config.toml` to `<project-dir>/.tact/config.toml`
+  - creates `<project-dir>/.tact/config.toml` via prompts (use `--no-tact-config` to skip)
     - if the file exists, it errors unless `--force` is set
 - `--agent=codex`:
   - ensures `<codex-home>/skills/`
+  - with `--tact-config`, creates `<project-dir>/.tact/config.toml` via prompts
 
 ### `tact add <skill-id>`
 

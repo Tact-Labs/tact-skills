@@ -37,9 +37,11 @@ npx @tact/skills --help
 Initialize and install a skill into the current project (Claude Code):
 
 ```bash
-tact init --with-tact-config
+tact init
 tact add linear-taskmaster-sync --as taskmaster-sync
 ```
+
+`tact init` creates `.tact/config.toml` via prompts (use `--no-tact-config` to skip).
 
 See [docs/cli.md](docs/cli.md) and [docs/getting-started.md](docs/getting-started.md) for details.
 
