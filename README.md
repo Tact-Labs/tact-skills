@@ -4,7 +4,7 @@ Claude Code and Codex skills for syncing spec-driven development tools with proj
 
 ## Overview
 
-TACT (Task Automation for Claude Tools) provides a collection of Claude Code skills that synchronize spec-driven development tools (like Task Master) with external project management platforms. When you change a task status, these skills automatically update the corresponding issue in your PM tool.
+TACT (Task Alignment & Context Tool) Skills provides a collection of Agent skills that synchronize spec-driven development tools with external project management platforms. When you change a task status, these skills automatically update the corresponding issue in your PM tool.
 
 ## Compatibility Matrix
 
@@ -52,7 +52,7 @@ Setup: [skills/asana/README.md](skills/asana/README.md)
 
 1. **Task status changes** in your spec-driven dev tool
 2. **TACT skill** maps the status to the PM tool's workflow
-3. **Issue is created or updated** with the "TACT" label
+3. **Issue is created or updated**
 4. **Metadata is stored** in the task for future sync
 
 ## Status Mapping
@@ -62,9 +62,9 @@ See [docs/status-mapping.md](docs/status-mapping.md) for cross-platform status m
 ## Documentation
 
 - [Getting Started](docs/getting-started.md) - Add skills into your project
+- [TACT Config](docs/tact-config.md) - Optional defaults for sync
 - [Status Mapping](docs/status-mapping.md) - Cross-platform status reference
 - [Task Master Setup](docs/taskmaster-setup.md) - Task Master installation
-- [TACT Config](docs/tact-config.md) - Optional defaults for sync
 
 ## Contributing
 
