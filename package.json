@@ -1,0 +1,23 @@
+{
+  "name": "@tact/skills",
+  "version": "0.1.0",
+  "description": "TACT Skills installer CLI",
+  "license": "MIT",
+  "bin": {
+    "tact": "bin/tact.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "skills/",
+    "docs/examples/",
+    "README.md"
+  ]
+}
+

@@ -266,20 +266,22 @@
 	        "linearIssueId": "e70810f7-d43e-4906-9f38-5bed105743c7",
 	        "linearIdentifier": "TAC-51"
 	      },
-      {
-        "id": "27",
-        "title": "Implement @tact/skills npm CLI package",
-        "description": "Build the Node-based CLI that installs TACT skills into a project or Codex home.",
-        "details": "Create a package named `@tact/skills` with a `tact` bin. Implement `tact init` (create dirs, optional config scaffold) and `tact add <name> --agent` (copy skills/commands to target). Include a skill registry sourced from the package contents and basic validation for unknown skills.",
-        "testStrategy": "Run the CLI locally against a sample project and confirm files are copied for both claude and codex targets.",
-        "priority": "high",
-        "dependencies": [
-          "26"
-        ],
-        "status": "pending",
-        "subtasks": [],
-        "updatedAt": "2025-12-27T18:27:32.000Z"
-      },
+	      {
+	        "id": "27",
+	        "title": "Implement @tact/skills npm CLI package",
+	        "description": "Build the Node-based CLI that installs TACT skills into a project or Codex home.",
+	        "details": "Create a package named `@tact/skills` with a `tact` bin. Implement `tact init` (create dirs, optional config scaffold) and `tact add <name> --agent` (copy skills/commands to target). Include a skill registry sourced from the package contents and basic validation for unknown skills.",
+	        "testStrategy": "Run the CLI locally against a sample project and confirm files are copied for both claude and codex targets.",
+	        "priority": "high",
+	        "dependencies": [
+	          "26"
+	        ],
+	        "status": "done",
+	        "subtasks": [],
+	        "updatedAt": "2025-12-27T19:04:12.000Z",
+	        "linearIssueId": "97500253-1147-4c3b-bcd2-ae199fe0d2ef",
+	        "linearIdentifier": "TAC-52"
+	      },
       {
         "id": "28",
         "title": "Document @tact/skills CLI usage",
@@ -295,14 +297,14 @@
         "updatedAt": "2025-12-27T18:27:32.000Z"
       }
     ],
-    "metadata": {
-      "version": "1.0.0",
-      "lastModified": "2025-12-27T18:27:32.000Z",
-      "taskCount": 16,
-      "completedCount": 13,
-      "tags": [
-        "master"
-      ]
-    }
+	    "metadata": {
+	      "version": "1.0.0",
+	      "lastModified": "2025-12-27T19:04:12.000Z",
+	      "taskCount": 16,
+	      "completedCount": 14,
+	      "tags": [
+	        "master"
+	      ]
+	    }
   }
 }
