@@ -27,6 +27,15 @@ mcp-cli call atlassian/jira_get_all_projects '{}'
 
 If this fails, the user needs to configure the Jira MCP server. See `skills/jira/README.md` for setup instructions.
 
+## Optional: `.tact/config.toml`
+
+If `./.tact/config.toml` exists, load it (TOML) and apply defaults per `references/tact-config.md`:
+- `tact.tag` (default `"TACT"`) for the Jira label
+- `tact.assign_to_self` (default `false`) to prefer assigning new issues to the current user (if supported by the Jira MCP tool)
+- `jira.project_key` / `jira.issue_type` defaults for new issues
+
+If the config file exists but is invalid, stop and surface a clear validation error pointing at `./.tact/config.toml`.
+
 ## Key Difference: Jira Transitions
 
 Unlike Linear which allows direct status updates, **Jira uses workflow transitions**. This means:

@@ -6,6 +6,10 @@ Sync a specific Task Master task to Linear.
 
 ## Steps
 
+0. **Optional `.tact` config**:
+   - If `./.tact/config.toml` exists, load it and apply defaults.
+   - If invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 1. **Verify Linear connection**:
 ```bash
 mcp-cli call plugin_linear_linear/list_teams '{}'
@@ -27,7 +31,7 @@ mcp-cli call plugin_linear_linear/list_issue_statuses '{"team": "<team-name>"}'
    - cancelled -> Canceled
 
 5. **Sync to Linear**:
-   - If no `linearIssueId`: create issue with TACT label
+   - If no `linearIssueId`: create issue with configured label/tag (default: "TACT"); include `assignee: "me"` when `tact.assign_to_self = true`; include `project` when configured
    - If has `linearIssueId`: update issue state
 
 6. **Update task** in tasks.json with `linearIssueId` and `linearIdentifier`

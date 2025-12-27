@@ -16,6 +16,15 @@ mcp-cli call plugin_linear_linear/list_teams '{}'
 
 If this fails, the user needs to configure the Linear plugin.
 
+## Optional: `.tact/config.toml`
+
+If `./.tact/config.toml` exists, load it (TOML) and apply defaults per `references/tact-config.md`:
+- `tact.tag` (default `"TACT"`) for the Linear label
+- `tact.assign_to_self` (default `false`) to set `assignee: "me"` on create
+- `linear.team` / `linear.project` defaults for new issues
+
+If the config file exists but is invalid, stop and surface a clear validation error pointing at `./.tact/config.toml`.
+
 ## Status Mapping
 
 Task Master statuses map to Linear states as follows:
@@ -44,14 +53,16 @@ If this returns teams, the connection is active. Store the team name for subsequ
 
 ### 2. Ensure TACT Label Exists
 
-Check if the "TACT" label exists:
+Resolve the label name from config: `tag = tact.tag ?? "TACT"`.
+
+Check if the label exists:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "TACT"}'
+mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "<tag>"}'
 ```
 
 If not found, create it:
 ```bash
-mcp-cli call plugin_linear_linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
+mcp-cli call plugin_linear_linear/create_issue_label '{"name": "<tag>", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
 ```
 
 ### 3. Get Available Statuses
@@ -69,7 +80,7 @@ When a task status changes:
 2. Check if the task already has a Linear issue (stored in task metadata as `linearIssueId`)
 3. If no Linear issue exists, create one:
 ```bash
-mcp-cli call plugin_linear_linear/create_issue '{"title": "<task-title>", "description": "<task-description>", "team": "<team>", "labels": ["TACT"], "state": "<mapped-state>"}'
+mcp-cli call plugin_linear_linear/create_issue '{"title": "<task-title>", "description": "<task-description>", "team": "<team>", "labels": ["<tag>"], "state": "<mapped-state>", "project": "<optional-linear-project>", "assignee": "<optional-assignee>"}'
 ```
 4. If Linear issue exists, update it:
 ```bash

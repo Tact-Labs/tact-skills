@@ -4,6 +4,11 @@ Verify that the Asana MCP plugin is connected and ready for syncing.
 
 ## Steps
 
+0. **Optional: validate `.tact` config**:
+   - If `./.tact/config.toml` exists, read it and validate it is parseable TOML.
+   - Resolve `tag = tact.tag ?? "TACT"` for the tag check below.
+   - If invalid, report the error and stop.
+
 1. **Check connection**:
 ```bash
 mcp-cli call asana/list_workspaces '{}'
@@ -21,10 +26,9 @@ mcp-cli call asana/list_workspaces '{}'
 mcp-cli call asana/list_projects '{"workspace": "<workspace-gid>"}'
 ```
 
-5. **Optional: check for TACT tag**:
+5. **Optional: check for tag**:
 ```bash
-mcp-cli call asana/search_tags '{"workspace": "<workspace-gid>", "query": "TACT"}'
+mcp-cli call asana/search_tags '{"workspace": "<workspace-gid>", "query": "<tag>"}'
 ```
-   - If found: "TACT tag exists"
-   - If not found: "TACT tag will be created on first sync"
-
+   - If found: "`<tag>` tag exists"
+   - If not found: "`<tag>` tag will be created on first sync"

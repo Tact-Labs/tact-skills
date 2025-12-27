@@ -2,6 +2,19 @@
 
 ## Complete Sync Workflow
 
+### Step 0: Load Optional `.tact` Config
+
+If `./.tact/config.toml` exists:
+
+1. Read and parse it as TOML
+2. Validate types
+3. Resolve defaults:
+   - `tag = tact.tag ?? "TACT"` (used as Jira label)
+   - `project_key = jira.project_key ?? (prompt or infer)`
+   - `issue_type = jira.issue_type ?? "Task"`
+
+If the file exists but is invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 ### Step 1: Verify Jira Connection
 
 ```bash
@@ -24,9 +37,12 @@ Store the project key (e.g., "PROJ") for creating new issues.
 
 ### Step 3: Ensure TACT Label Exists
 
-Check if the "TACT" label exists in the project:
+Jira labels are created on-the-fly. Use the configured label name:
+`tag = tact.tag ?? "TACT"`.
+
+Check if any issues already use the label:
 ```bash
-mcp-cli call jira/jira_search '{"jql": "project = PROJ AND labels = TACT", "max_results": 1}'
+mcp-cli call jira/jira_search '{"jql": "project = PROJ AND labels = <tag>", "max_results": 1}'
 ```
 
 If no issues found with TACT label, the label will be created automatically when the first issue is synced.
@@ -72,7 +88,7 @@ mcp-cli call jira/jira_create_issue - <<'EOF'
   "summary": "<task.title>",
   "description": "<task.description + task.details>",
   "issue_type": "Task",
-  "labels": ["TACT"]
+  "labels": ["<tag>"]
 }
 EOF
 ```

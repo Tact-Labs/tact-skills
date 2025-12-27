@@ -6,6 +6,10 @@ Sync a specific Task Master task to Jira (create issue if missing, then transiti
 
 ## Steps
 
+0. **Optional `.tact` config**:
+   - If `./.tact/config.toml` exists, load it and apply defaults.
+   - If invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 1. **Verify Jira connection**:
 ```bash
 mcp-cli call jira/jira_get_all_projects '{}'
@@ -21,7 +25,7 @@ mcp-cli call jira/jira_get_all_projects '{}'
    - If task has no `jiraKey`:
      - If task is a subtask (ID contains `.`) and its parent task has `jiraKey`, create as Jira "Sub-task" with `parent_key`.
      - Else create as Jira "Task".
-     - Always include label `TACT`.
+     - Always include label `<tag>` (default: "TACT").
    - Store returned `jiraIssueId` and `jiraKey` in the task.
 
 5. **Map Task Master status to Jira target status**:

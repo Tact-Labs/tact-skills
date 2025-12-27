@@ -6,6 +6,10 @@ Mark a Task Master task as in-progress AND transition the corresponding Jira iss
 
 ## Steps
 
+0. **Optional `.tact` config**:
+   - If `./.tact/config.toml` exists, load it and apply defaults.
+   - If invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 1. **Set task status in Task Master**:
 ```bash
 task-master set-status --id=$ARGUMENTS --status=in-progress
@@ -25,7 +29,7 @@ If not connected, warn but continue (Task Master status was already changed).
    - Else, ask the user which Jira project key to use (e.g., `PROJ`).
 
 5. **Ensure Jira issue exists**:
-   - If task has no `jiraKey`: create an issue with label `TACT`:
+   - If task has no `jiraKey`: create an issue with label `<tag>`:
 ```bash
 mcp-cli call atlassian/jira_create_issue - <<'EOF'
 {
@@ -33,7 +37,7 @@ mcp-cli call atlassian/jira_create_issue - <<'EOF'
   "summary": "<task.title>",
   "description": "<task.description + optional details>",
   "issue_type": "Task",
-  "labels": ["TACT"]
+  "labels": ["<tag>"]
 }
 EOF
 ```

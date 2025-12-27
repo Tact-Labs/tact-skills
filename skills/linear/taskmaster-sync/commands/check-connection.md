@@ -4,6 +4,11 @@ Verify that the Linear MCP plugin is connected and ready for syncing.
 
 ## Steps
 
+0. **Optional: validate `.tact` config**:
+   - If `./.tact/config.toml` exists, read it and validate it is parseable TOML.
+   - Resolve `tag = tact.tag ?? "TACT"` for the label check below.
+   - If invalid, report the error and stop.
+
 1. **Check connection**:
 ```bash
 mcp-cli call linear/list_teams '{}'
@@ -16,9 +21,9 @@ mcp-cli call linear/list_teams '{}'
 3. **If no teams or error**:
    - Report: "Linear not connected. Please configure the Linear MCP plugin in .mcp.json"
 
-4. **Check for TACT label**:
+4. **Check for label**:
 ```bash
-mcp-cli call linear/list_issue_labels '{"name": "TACT"}'
+mcp-cli call linear/list_issue_labels '{"name": "<tag>"}'
 ```
-   - If found: "TACT label exists"
-   - If not found: "TACT label will be created on first sync"
+   - If found: "`<tag>` label exists"
+   - If not found: "`<tag>` label will be created on first sync"

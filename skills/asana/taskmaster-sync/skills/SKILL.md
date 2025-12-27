@@ -16,6 +16,16 @@ mcp-cli call asana/list_workspaces '{}'
 
 If this fails, the user needs to configure the Asana plugin. See `skills/asana/README.md` for setup instructions.
 
+## Optional: `.tact/config.toml`
+
+If `./.tact/config.toml` exists, load it (TOML) and apply defaults per `references/tact-config.md`:
+- `tact.tag` (default `"TACT"`) for the Asana tag name (if tag tools are available)
+- `tact.assign_to_self` (default `false`) to prefer assigning new tasks to the current user (if supported)
+- `asana.workspace` / `asana.project` defaults to avoid prompts
+- `status_map.asana` section name overrides
+
+If the config file exists but is invalid, stop and surface a clear validation error pointing at `./.tact/config.toml`.
+
 ## Understanding Asana's Model
 
 Asana uses a different model than Linear:

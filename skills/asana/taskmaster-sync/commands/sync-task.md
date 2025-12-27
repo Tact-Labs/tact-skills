@@ -6,6 +6,10 @@ Sync a specific Task Master task to Asana.
 
 ## Steps
 
+0. **Optional `.tact` config**:
+   - If `./.tact/config.toml` exists, load it and apply defaults.
+   - If invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 1. **Verify Asana connection**:
 ```bash
 mcp-cli call asana/list_workspaces '{}'
@@ -25,7 +29,7 @@ mcp-cli call asana/list_projects '{"workspace": "<workspace-gid>"}'
 mcp-cli call asana/list_sections '{"project": "<project-gid>"}'
 ```
 
-5. **Ensure "TACT" tag exists** (create if missing) via `asana/search_tags` + `asana/create_tag`
+5. **Ensure tag exists** (create if missing) via `asana/search_tags` + `asana/create_tag` (name from `tag = tact.tag ?? "TACT"`)
 
 6. **Map Task Master status to Asana section + completed**:
    - pending/deferred -> "To Do", completed=false
@@ -41,4 +45,3 @@ mcp-cli call asana/list_sections '{"project": "<project-gid>"}'
 8. **Save updated task** back to `.taskmaster/tasks/tasks.json`
 
 9. **Report**: "Task $ARGUMENTS synced to Asana as <asana-task-gid>"
-

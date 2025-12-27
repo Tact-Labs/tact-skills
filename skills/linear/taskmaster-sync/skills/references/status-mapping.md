@@ -9,7 +9,7 @@
 | `pending`          | backlog           | Backlog           |
 | `in-progress`      | started           | In Progress       |
 | `done`             | completed         | Done              |
-| `review`           | started           | In Progress       |
+| `review`           | started           | In Review         |
 | `deferred`         | backlog           | Backlog           |
 | `cancelled`        | canceled          | Canceled          |
 

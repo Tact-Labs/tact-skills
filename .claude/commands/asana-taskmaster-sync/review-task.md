@@ -6,6 +6,10 @@ Mark a Task Master task as review AND sync to Asana "Review" section (completed=
 
 ## Steps
 
+0. **Optional `.tact` config**:
+   - If `./.tact/config.toml` exists, load it and apply defaults.
+   - If invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 1. **Set task status in Task Master**:
 ```bash
 task-master set-status --id=$ARGUMENTS --status=review
@@ -46,4 +50,3 @@ mcp-cli call asana/update_task '{"task": "<asana-task-gid>", "completed": false}
 10. **Report**:
    - "Task $ARGUMENTS marked as review"
    - "Synced to Asana: <asana-task-gid> (Review)"
-

@@ -2,6 +2,20 @@
 
 ## Complete Sync Workflow
 
+### Step 0: Load Optional `.tact` Config
+
+If `./.tact/config.toml` exists:
+
+1. Read and parse it as TOML
+2. Validate types
+3. Resolve defaults:
+   - `tag = tact.tag ?? "TACT"` (Asana tag name, if supported)
+   - `workspace = asana.workspace ?? (prompt or infer)`
+   - `project = asana.project ?? (prompt or infer)`
+   - `section_map = status_map.asana ?? defaults`
+
+If the file exists but is invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 ### Step 1: Verify Asana Connection
 
 ```bash
@@ -43,12 +57,12 @@ Complete -> section-gid-4
 
 Check for existing tag:
 ```bash
-mcp-cli call asana/search_tags '{"workspace": "<workspace-gid>", "query": "TACT"}'
+mcp-cli call asana/search_tags '{"workspace": "<workspace-gid>", "query": "<tag>"}'
 ```
 
 If not found, create:
 ```bash
-mcp-cli call asana/create_tag '{"workspace": "<workspace-gid>", "name": "TACT", "color": "dark-purple"}'
+mcp-cli call asana/create_tag '{"workspace": "<workspace-gid>", "name": "<tag>", "color": "dark-purple"}'
 ```
 
 Store the tag GID for use when creating tasks.
@@ -219,4 +233,3 @@ Workspace: "My Workspace"
 mcp-cli call asana/list_workspaces '{}'
 # Returns: workspace-gid = "12345"
 ```
-

@@ -6,6 +6,10 @@ Mark a Task Master task as done AND sync to Asana "Complete"/"Done" section (com
 
 ## Steps
 
+0. **Optional `.tact` config**:
+   - If `./.tact/config.toml` exists, load it and apply defaults.
+   - If invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 1. **Set task status in Task Master**:
 ```bash
 task-master set-status --id=$ARGUMENTS --status=done
@@ -45,4 +49,3 @@ mcp-cli call asana/update_task '{"task": "<asana-task-gid>", "completed": true}'
 10. **Report**:
    - "Task $ARGUMENTS marked as done"
    - "Synced to Asana: <asana-task-gid> (Completed)"
-

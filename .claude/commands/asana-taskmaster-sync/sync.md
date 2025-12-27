@@ -1,6 +1,16 @@
 Sync Task Master to Asana
 
-Sync all Task Master tasks to the connected Asana workspace/project with the "TACT" tag.
+Sync all Task Master tasks to the connected Asana workspace/project with the configured tag (default: "TACT", if supported).
+
+## Optional `.tact` Config
+
+If `./.tact/config.toml` exists, load it and apply defaults:
+- `tag = tact.tag ?? "TACT"`
+- `workspace = asana.workspace ?? (prompt or infer)`
+- `project = asana.project ?? (prompt or infer)`
+- `section_map = status_map.asana ?? defaults`
+
+If the config exists but is invalid, stop and report a clear error pointing at `./.tact/config.toml`.
 
 ## Prerequisites Check
 
@@ -26,13 +36,13 @@ Ask the user which project to use if multiple.
 mcp-cli call asana/list_sections '{"project": "<project-gid>"}'
 ```
 
-4. **Ensure "TACT" tag exists** (create if missing):
+4. **Ensure tag exists** (create if missing):
 ```bash
-mcp-cli call asana/search_tags '{"workspace": "<workspace-gid>", "query": "TACT"}'
+mcp-cli call asana/search_tags '{"workspace": "<workspace-gid>", "query": "<tag>"}'
 ```
 If not found:
 ```bash
-mcp-cli call asana/create_tag '{"workspace": "<workspace-gid>", "name": "TACT", "color": "dark-purple"}'
+mcp-cli call asana/create_tag '{"workspace": "<workspace-gid>", "name": "<tag>", "color": "dark-purple"}'
 ```
 
 5. **Read tasks** from `.taskmaster/tasks/tasks.json`
@@ -44,7 +54,7 @@ mcp-cli call asana/create_tag '{"workspace": "<workspace-gid>", "name": "TACT", 
      - review -> "Review" (completed=false, fall back to "In Progress" if missing)
      - done -> "Complete"/"Done" (completed=true)
      - cancelled -> (leave section or move to "Cancelled"/"Archive" if available), completed=true
-   - If task has no `asanaTaskGid`: create Asana task in the selected project (include "TACT" tag)
+   - If task has no `asanaTaskGid`: create Asana task in the selected project (include `<tag>` tag, if supported)
    - If task has `asanaTaskGid`: update completion status and move to the mapped section (if applicable)
    - Store `asanaTaskGid` and `asanaProjectGid` on the task (do not overwrite a different `asanaProjectGid` without confirming with the user)
 
@@ -53,4 +63,3 @@ mcp-cli call asana/create_tag '{"workspace": "<workspace-gid>", "name": "TACT", 
 8. **Report summary**:
    - Created X, Updated Y, Total Z tasks synced
    - Workspace + Project used
-

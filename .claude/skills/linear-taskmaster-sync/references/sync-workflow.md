@@ -2,6 +2,19 @@
 
 ## Complete Sync Workflow
 
+### Step 0: Load Optional `.tact` Config
+
+If `./.tact/config.toml` exists:
+
+1. Read and parse it as TOML
+2. Validate types (e.g., `tact.assign_to_self` must be a boolean)
+3. Resolve defaults:
+   - `tag = tact.tag ?? "TACT"`
+   - `team = linear.team ?? (prompt or infer)`
+   - `project = linear.project ?? null`
+
+If the file exists but is invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 ### Step 1: Verify Linear Connection
 
 ```bash
@@ -34,12 +47,12 @@ Canceled -> state-id-5
 
 Check for existing label:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "TACT"}'
+mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "<tag>"}'
 ```
 
 If not found, create:
 ```bash
-mcp-cli call plugin_linear_linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
+mcp-cli call plugin_linear_linear/create_issue_label '{"name": "<tag>", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
 ```
 
 ### Step 4: Read Task Master Tasks

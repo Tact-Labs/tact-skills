@@ -1,0 +1,30 @@
+[tact]
+project = "tact-skills"
+user = "Your Name"
+assign_to_self = true
+tag = "TACT"
+default_pm = "linear"
+
+[linear]
+team = "Tact ai"
+project = "TACT Skills"
+
+[jira]
+project_key = "DEV"
+issue_type = "Task"
+
+[asana]
+workspace = "My Workspace"
+project = "My Project"
+
+[status_map.linear]
+pending = "Backlog"
+in_progress = "In Progress"
+review = "In Review"
+done = "Done"
+deferred = "Backlog"
+cancelled = "Canceled"
+
+[filters.linear]
+backlog_states = ["Backlog", "Todo"]
+

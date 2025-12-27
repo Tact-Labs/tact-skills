@@ -4,6 +4,11 @@ Verify that the Jira MCP plugin is connected and ready for syncing.
 
 ## Steps
 
+0. **Optional: validate `.tact` config**:
+   - If `./.tact/config.toml` exists, read it and validate it is parseable TOML.
+   - Resolve `tag = tact.tag ?? "TACT"` (used as Jira label) and `jira.project_key` defaults.
+   - If invalid, report the error and stop.
+
 1. **Check connection**:
 ```bash
 mcp-cli call jira/jira_get_all_projects '{}'

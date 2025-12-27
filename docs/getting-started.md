@@ -50,6 +50,12 @@ Each skill has its own setup requirements. See the README in the skill folder fo
 - PM tool setup (e.g., [Linear setup](../skills/linear/README.md))
 - Spec-driven development tool setup (e.g., Task Master)
 
+### Step 3.5: (Optional) Add `.tact` config defaults
+
+To avoid repeated prompts (team/project selection, label/tag name, assign-to-self), add:
+
+- `./.tact/config.toml` (see `docs/tact-config.md`)
+
 ### Step 4: Start using
 
 Once configured, the slash commands are available in Claude Code. See the skill's README for available commands and usage.
@@ -103,3 +109,8 @@ for Codex setup commands. Jira and Asana are Claude Code-only for now.
 ### Step 5: Start using
 
 Restart Codex so it picks up the new skill and MCP server configuration.
+
+### (Optional) Add `.tact` config defaults
+
+Codex/Claude commands can read `./.tact/config.toml` from your project to apply defaults.
+See `docs/tact-config.md`.

@@ -6,6 +6,7 @@ Synchronizes Task Master tasks with Asana tasks.
 
 1. **Asana plugin** - See [Asana setup](../README.md)
 2. **Task Master** - See [Task Master setup](../../../docs/taskmaster-setup.md)
+3. **(Optional) Defaults** - See [TACT config](../../../docs/tact-config.md)
 
 ## Commands
 
@@ -22,7 +23,7 @@ Synchronizes Task Master tasks with Asana tasks.
 ## How It Works
 
 1. When you change a task status, the skill updates the corresponding Asana task
-2. If no Asana task exists, one is created with the "TACT" tag
+2. If no Asana task exists, one is created with the configured tag (default: "TACT", if supported)
 3. The Asana task GID is stored in the task metadata for future syncs
 4. Tasks are moved between sections based on status
 5. The `completed` field is set appropriately for done/cancelled tasks

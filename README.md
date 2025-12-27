@@ -64,6 +64,7 @@ See [docs/status-mapping.md](docs/status-mapping.md) for cross-platform status m
 - [Getting Started](docs/getting-started.md) - Add skills into your project
 - [Status Mapping](docs/status-mapping.md) - Cross-platform status reference
 - [Task Master Setup](docs/taskmaster-setup.md) - Task Master installation
+- [TACT Config](docs/tact-config.md) - Optional defaults for sync
 
 ## Contributing
 

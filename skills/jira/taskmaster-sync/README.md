@@ -6,6 +6,7 @@ Synchronizes Task Master tasks with Jira issues using workflow transitions.
 
 1. **Jira plugin** - See [Jira setup](../README.md)
 2. **Task Master** - See [Task Master setup](../../../docs/taskmaster-setup.md)
+3. **(Optional) Defaults** - See [TACT config](../../../docs/tact-config.md)
 
 ## Commands
 
@@ -22,7 +23,7 @@ Synchronizes Task Master tasks with Jira issues using workflow transitions.
 ## How It Works
 
 1. When you change a task status, the skill transitions the corresponding Jira issue
-2. If no Jira issue exists, one is created with the "TACT" label
+2. If no Jira issue exists, one is created with the configured label/tag (default: "TACT")
 3. The Jira issue key is stored in the task metadata for future syncs
 
 ## Key Difference: Transitions

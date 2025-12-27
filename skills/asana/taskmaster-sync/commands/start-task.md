@@ -6,6 +6,10 @@ Mark a Task Master task as in-progress AND sync to Asana "In Progress" section (
 
 ## Steps
 
+0. **Optional `.tact` config**:
+   - If `./.tact/config.toml` exists, load it and apply defaults.
+   - If invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 1. **Set task status in Task Master**:
 ```bash
 task-master set-status --id=$ARGUMENTS --status=in-progress
@@ -31,13 +35,13 @@ mcp-cli call asana/list_projects '{"workspace": "<workspace-gid>"}'
 mcp-cli call asana/list_sections '{"project": "<project-gid>"}'
 ```
 
-6. **Ensure "TACT" tag exists** (create if missing):
+6. **Ensure tag exists** (create if missing):
 ```bash
-mcp-cli call asana/search_tags '{"workspace": "<workspace-gid>", "query": "TACT"}'
+mcp-cli call asana/search_tags '{"workspace": "<workspace-gid>", "query": "<tag>"}'
 ```
 If not found:
 ```bash
-mcp-cli call asana/create_tag '{"workspace": "<workspace-gid>", "name": "TACT", "color": "dark-purple"}'
+mcp-cli call asana/create_tag '{"workspace": "<workspace-gid>", "name": "<tag>", "color": "dark-purple"}'
 ```
 
 7. **Sync to Asana**:
@@ -70,4 +74,3 @@ mcp-cli call asana/update_task '{"task": "<asana-task-gid>", "completed": false}
 11. **Report**:
    - "Task $ARGUMENTS marked as in-progress"
    - "Synced to Asana: <asana-task-gid> (In Progress)"
-

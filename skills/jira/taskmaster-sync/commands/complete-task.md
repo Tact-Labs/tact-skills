@@ -6,6 +6,10 @@ Mark a Task Master task as done AND transition the corresponding Jira issue.
 
 ## Steps
 
+0. **Optional `.tact` config**:
+   - If `./.tact/config.toml` exists, load it and apply defaults.
+   - If invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 1. **Set task status in Task Master**:
 ```bash
 task-master set-status --id=$ARGUMENTS --status=done

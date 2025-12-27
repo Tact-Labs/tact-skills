@@ -6,6 +6,7 @@ Synchronizes Task Master tasks with Linear issues.
 
 1. **Linear plugin** - See [Linear setup](../README.md)
 2. **Task Master** - See [Task Master setup](../../../docs/taskmaster-setup.md)
+3. **(Optional) Defaults** - See [TACT config](../../../docs/tact-config.md)
 
 ## Codex Prompts
 
@@ -41,7 +42,7 @@ You can then run:
 ## How It Works
 
 1. When you change a task status, the skill updates the corresponding Linear issue
-2. If no Linear issue exists, one is created with the "TACT" label
+2. If no Linear issue exists, one is created with the configured label/tag (default: "TACT")
 3. The Linear issue ID is stored in the task metadata for future syncs
 
 ## Status Mapping

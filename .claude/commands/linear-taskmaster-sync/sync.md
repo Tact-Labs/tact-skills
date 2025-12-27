@@ -2,6 +2,15 @@ Sync Task Master to Linear
 
 Sync all Task Master tasks to the connected Linear workspace with TACT label.
 
+## Optional `.tact` Config
+
+If `./.tact/config.toml` exists, load it and apply defaults:
+- `tag = tact.tag ?? "TACT"`
+- `team = linear.team ?? (prompt or infer)`
+- `project = linear.project ?? null`
+
+If the config exists but is invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 ## Prerequisites Check
 
 First verify Linear connection:
@@ -22,11 +31,11 @@ mcp-cli call plugin_linear_linear/list_issue_statuses '{"team": "<team-name>"}'
 
 3. **Ensure TACT label exists**:
 ```bash
-mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "TACT"}'
+mcp-cli call plugin_linear_linear/list_issue_labels '{"name": "<tag>"}'
 ```
 If not found:
 ```bash
-mcp-cli call plugin_linear_linear/create_issue_label '{"name": "TACT", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
+mcp-cli call plugin_linear_linear/create_issue_label '{"name": "<tag>", "color": "#6366F1", "description": "Task synced from Task Master via TACT"}'
 ```
 
 4. **Read tasks** from `.taskmaster/tasks/tasks.json`

@@ -2,6 +2,15 @@ Sync Task Master to Jira
 
 Sync all Task Master tasks to the connected Jira workspace (label `TACT`) using workflow transitions.
 
+## Optional `.tact` Config
+
+If `./.tact/config.toml` exists, load it and apply defaults:
+- `tag = tact.tag ?? "TACT"`
+- `project_key = jira.project_key ?? (prompt or infer)`
+- `issue_type = jira.issue_type ?? "Task"`
+
+If the config exists but is invalid, stop and report a clear error pointing at `./.tact/config.toml`.
+
 ## Prerequisites Check
 
 First verify Jira connection:
@@ -21,7 +30,7 @@ If no projects returned, inform user: "Jira workspace not connected. Please conf
 
 3. **For each task in `master.tasks`**:
    - If task has no `jiraKey`:
-     - Create a Jira issue (type "Task" or "Sub-task" when parent is known), with label `TACT`.
+     - Create a Jira issue (type "Task" or "Sub-task" when parent is known), with label `<tag>`.
      - Store returned `jiraIssueId` and `jiraKey` in the task.
    - Determine target Jira status from Task Master status (see `/sync-task` mapping).
    - Get current Jira status via:
