@@ -2,9 +2,39 @@
 
 This guide explains how to install TACT skills into your project.
 
-## CLI installer (planned)
+## CLI installer (recommended)
 
-This repo currently documents manual installation (copying files). A future `tact` CLI is specified in `docs/cli.md` and is intended to ship via the `@tact/skills` npm package.
+The easiest way to install skills is via the `tact` CLI shipped in `@tact/skills`.
+
+```bash
+npm i -g @tact/skills
+# or:
+npx @tact/skills --help
+```
+
+### Claude Code (project-local)
+
+```bash
+# from your project root
+tact init --with-tact-config
+tact add linear-taskmaster-sync --as taskmaster-sync
+```
+
+### Codex CLI (global)
+
+Codex installs into `$CODEX_HOME` (default: `~/.codex`). Only the `linear-*` skills support `--agent=codex` in this repo.
+
+```bash
+tact init --agent codex
+tact add linear-taskmaster-sync --agent codex
+
+# optionally mirror command markdown files into Codex prompts
+tact add linear-taskmaster-sync --agent codex --prompts
+```
+
+See `docs/cli.md` for a complete command reference.
+
+## Manual installation (advanced)
 
 ## Claude Code
 

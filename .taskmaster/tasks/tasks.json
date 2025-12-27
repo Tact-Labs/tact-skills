@@ -292,16 +292,18 @@
         "dependencies": [
           "27"
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": [],
-        "updatedAt": "2025-12-27T18:27:32.000Z"
+        "updatedAt": "2025-12-27T19:13:31.000Z",
+        "linearIssueId": "1b4f6df8-f5a2-450b-bc01-4218c9d18a5b",
+        "linearIdentifier": "TAC-53"
       }
     ],
 	    "metadata": {
 	      "version": "1.0.0",
-	      "lastModified": "2025-12-27T19:04:12.000Z",
+	      "lastModified": "2025-12-27T19:13:31.000Z",
 	      "taskCount": 16,
-	      "completedCount": 14,
+	      "completedCount": 16,
 	      "tags": [
 	        "master"
 	      ]
