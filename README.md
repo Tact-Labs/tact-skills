@@ -28,6 +28,8 @@ Codex MCP support is currently limited to Linear for this repo.
 
 See [Getting Started](docs/getting-started.md) for installation instructions.
 
+CLI (spec): [`tact` installer UX](docs/cli.md) (planned for the `@tact/skills` npm package).
+
 ## Available Skills
 
 ### Linear
@@ -62,6 +64,7 @@ See [docs/status-mapping.md](docs/status-mapping.md) for cross-platform status m
 ## Documentation
 
 - [Getting Started](docs/getting-started.md) - Add skills into your project
+- [CLI Spec](docs/cli.md) - Proposed `tact` installer command surface
 - [TACT Config](docs/tact-config.md) - Optional defaults for sync
 - [Status Mapping](docs/status-mapping.md) - Cross-platform status reference
 - [Task Master Setup](docs/taskmaster-setup.md) - Task Master installation

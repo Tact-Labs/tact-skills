@@ -252,18 +252,20 @@
         "linearIssueId": "68ed717d-8ee8-454e-9dab-4f29c8d06a71",
         "linearIdentifier": "TAC-50"
       },
-      {
-        "id": "26",
-        "title": "Define CLI scope and UX for @tact/skills",
-        "description": "Specify the CLI commands, arguments, and defaults for the TACT skills installer.",
-        "details": "Define the behavior for `tact init` and `tact add <name> --agent=claude|codex` (default claude). Decide optional commands like `tact list` or `tact info`. Document install targets for Claude (.claude/skills + .claude/commands) vs Codex ($CODEX_HOME).",
-        "testStrategy": "Review the command spec against current docs and ensure it covers the common install flows for both Claude and Codex.",
-        "priority": "high",
-        "dependencies": [],
-        "status": "pending",
-        "subtasks": [],
-        "updatedAt": "2025-12-27T18:27:32.000Z"
-      },
+	      {
+	        "id": "26",
+	        "title": "Define CLI scope and UX for @tact/skills",
+	        "description": "Specify the CLI commands, arguments, and defaults for the TACT skills installer.",
+	        "details": "Define the behavior for `tact init` and `tact add <name> --agent=claude|codex` (default claude). Decide optional commands like `tact list` or `tact info`. Document install targets for Claude (.claude/skills + .claude/commands) vs Codex ($CODEX_HOME).",
+	        "testStrategy": "Review the command spec against current docs and ensure it covers the common install flows for both Claude and Codex.",
+	        "priority": "high",
+	        "dependencies": [],
+	        "status": "done",
+	        "subtasks": [],
+	        "updatedAt": "2025-12-27T18:53:50.345Z",
+	        "linearIssueId": "e70810f7-d43e-4906-9f38-5bed105743c7",
+	        "linearIdentifier": "TAC-51"
+	      },
       {
         "id": "27",
         "title": "Implement @tact/skills npm CLI package",

@@ -2,6 +2,10 @@
 
 This guide explains how to install TACT skills into your project.
 
+## CLI installer (planned)
+
+This repo currently documents manual installation (copying files). A future `tact` CLI is specified in `docs/cli.md` and is intended to ship via the `@tact/skills` npm package.
+
 ## Claude Code
 
 ### Step 1: Create the Claude folders
