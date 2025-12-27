@@ -1,6 +1,6 @@
 ---
 name: linear-taskmaster-sync
-description: Syncs Task Master tasks to Linear workspace and can fetch backlog/todo issues for preview. Use this skill when (1) starting work on a Task Master task (automatically sync to Linear "In Progress"), (2) completing a Task Master task (sync to Linear "Done"), (3) syncing all tasks to Linear, (4) fetching backlog/todo issues to preview what would map to Task Master "pending", or (5) checking Linear workspace connection. This skill ensures all Task Master task status changes are reflected in Linear with the "TACT" label.
+description: Syncs Task Master tasks to Linear workspace and supports backlog/todo preview + pull into Task Master. Use this skill when (1) starting work on a Task Master task (automatically sync to Linear "In Progress"), (2) completing a Task Master task (sync to Linear "Done"), (3) syncing all tasks to Linear, (4) fetching backlog/todo issues to preview what would map to Task Master "pending", (5) pulling backlog/todo issues into Task Master as new tasks, or (6) checking Linear workspace connection. This skill ensures all Task Master task status changes are reflected in Linear with the "TACT" label.
 ---
 
 # Task Master to Linear Sync
@@ -140,3 +140,11 @@ Use the `/fetch-backlog-todo` and `/fetch-backlog-todo-assigned` commands to lis
 - If no configured state names match, fall back to Linear state types `backlog` and `unstarted`.
 - List issues per state with pagination via `linear/list_issues`, optionally filtering `assignee: "me"` for assigned-only mode.
 - For returned items, map backlog/todo states to `taskMasterPreviewStatus = "pending"`.
+
+## Backlog/To Do Pull (Create Task Master Tasks)
+
+Use `/pull-backlog-todo` and `/pull-backlog-todo-assigned` to create Task Master tasks from existing Linear backlog/todo issues.
+
+- De-duplicate by `linearIssueId` and `linearIdentifier` already present in `.taskmaster/tasks/tasks.json`.
+- Created Task Master tasks must store `linearIssueId` and `linearIdentifier` so future `/sync` and status-change commands update the existing Linear issue (rather than creating a new one).
+- Respect `.tact/config.toml` defaults for team/project/backlog state selection; assigned-only mode uses `assignee: "me"`.

@@ -18,6 +18,8 @@ Synchronizes Task Master tasks with Jira issues using workflow transitions.
 | `/cancel-task <id>` | Cancel task and transition Jira issue |
 | `/fetch-backlog-todo` | List backlog/To Do issues in Jira (preview) |
 | `/fetch-backlog-todo-assigned` | List backlog/To Do issues assigned to you (preview) |
+| `/pull-backlog-todo` | Create Task Master tasks from Jira backlog/To Do issues |
+| `/pull-backlog-todo-assigned` | Create Task Master tasks from Jira backlog/To Do issues assigned to you |
 | `/sync` | Sync all tasks to Jira |
 | `/sync-task <id>` | Sync a specific task to Jira |
 | `/check-connection` | Verify Jira connection |

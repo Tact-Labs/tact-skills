@@ -27,6 +27,8 @@ You can then run:
 /prompts:start-task
 /prompts:fetch-backlog-todo
 /prompts:fetch-backlog-todo-assigned
+/prompts:pull-backlog-todo
+/prompts:pull-backlog-todo-assigned
 ```
 
 ## Commands
@@ -39,6 +41,8 @@ You can then run:
 | `/cancel-task <id>` | Cancel task and sync to Linear |
 | `/fetch-backlog-todo` | List backlog/todo issues in Linear (preview) |
 | `/fetch-backlog-todo-assigned` | List backlog/todo issues assigned to you (preview) |
+| `/pull-backlog-todo` | Create Task Master tasks from Linear backlog/todo issues |
+| `/pull-backlog-todo-assigned` | Create Task Master tasks from Linear backlog/todo issues assigned to you |
 | `/sync` | Sync all tasks to Linear |
 | `/sync-task <id>` | Sync a specific task to Linear |
 | `/check-connection` | Verify Linear connection |

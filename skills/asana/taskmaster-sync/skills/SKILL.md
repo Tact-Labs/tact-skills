@@ -1,6 +1,6 @@
 ---
 name: asana-taskmaster-sync
-description: Syncs Task Master tasks to Asana workspace and can fetch backlog/To Do tasks for preview. Use this skill when (1) starting work on a Task Master task, (2) completing a Task Master task, (3) syncing all tasks to Asana, (4) fetching backlog/To Do tasks to preview what would map to Task Master "pending", or (5) checking Asana workspace connection. This skill ensures all Task Master task status changes are reflected in Asana with the "TACT" tag.
+description: Syncs Task Master tasks to Asana workspace and supports backlog/To Do preview + pull into Task Master. Use this skill when (1) starting work on a Task Master task, (2) completing a Task Master task, (3) syncing all tasks to Asana, (4) fetching backlog/To Do tasks to preview what would map to Task Master "pending", (5) pulling backlog/To Do tasks into Task Master as new tasks, or (6) checking Asana workspace connection. This skill ensures all Task Master task status changes are reflected in Asana with the "TACT" tag.
 ---
 
 # Task Master to Asana Sync
@@ -183,3 +183,11 @@ Use the `/fetch-backlog-todo` and `/fetch-backlog-todo-assigned` commands to lis
 - Resolve `filters.asana.todo_sections` (default: `["To Do", "Backlog"]`) and map to section GIDs via `asana/list_sections`.
 - Fetch tasks per section with pagination (tool availability varies by MCP server).
 - Map tasks in these sections to `taskMasterPreviewStatus = "pending"`.
+
+## Backlog/To Do Pull (Create Task Master Tasks)
+
+Use `/pull-backlog-todo` and `/pull-backlog-todo-assigned` to create Task Master tasks from existing Asana backlog/To Do tasks.
+
+- De-duplicate by `asanaTaskGid` already present in `.taskmaster/tasks/tasks.json`.
+- Created Task Master tasks must store `asanaTaskGid` (and `asanaProjectGid`) so future `/sync` and status-change commands update the existing Asana task (rather than creating a new one).
+- Respect `.tact/config.toml` defaults for workspace/project/section selection; assigned-only mode filters to tasks assigned to the current user.

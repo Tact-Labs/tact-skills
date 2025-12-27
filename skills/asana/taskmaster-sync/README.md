@@ -18,6 +18,8 @@ Synchronizes Task Master tasks with Asana tasks.
 | `/cancel-task <id>` | Cancel task and sync to Asana |
 | `/fetch-backlog-todo` | List backlog/To Do tasks in Asana (preview) |
 | `/fetch-backlog-todo-assigned` | List backlog/To Do tasks assigned to you (preview) |
+| `/pull-backlog-todo` | Create Task Master tasks from Asana backlog/To Do tasks |
+| `/pull-backlog-todo-assigned` | Create Task Master tasks from Asana backlog/To Do tasks assigned to you |
 | `/sync` | Sync all tasks to Asana |
 | `/sync-task <id>` | Sync a specific task to Asana |
 | `/check-connection` | Verify Asana connection |

@@ -1,6 +1,6 @@
 ---
 name: jira-taskmaster-sync
-description: Syncs Task Master tasks to Jira workspace and can fetch backlog/To Do issues for preview. Use this skill when (1) starting work on a Task Master task (transition to "In Progress"), (2) completing a Task Master task (transition to "Done"), (3) syncing all tasks to Jira, (4) fetching backlog/To Do issues to preview what would map to Task Master "pending", or (5) checking Jira connection. This skill ensures all Task Master task status changes are reflected in Jira via workflow transitions.
+description: Syncs Task Master tasks to Jira workspace and supports backlog/To Do preview + pull into Task Master. Use this skill when (1) starting work on a Task Master task (transition to "In Progress"), (2) completing a Task Master task (transition to "Done"), (3) syncing all tasks to Jira, (4) fetching backlog/To Do issues to preview what would map to Task Master "pending", (5) pulling backlog/To Do issues into Task Master as new tasks, or (6) checking Jira connection. This skill ensures all Task Master task status changes are reflected in Jira via workflow transitions.
 ---
 
 # Task Master to Jira Sync
@@ -165,6 +165,14 @@ Use the `/fetch-backlog-todo` and `/fetch-backlog-todo-assigned` commands to lis
 - Default JQL uses `statusCategory = "To Do"` (optionally overridden via `filters.jira.todo_statuses`).
 - Assigned-only mode adds `assignee = currentUser()`.
 - Map To Do category issues to `taskMasterPreviewStatus = "pending"`.
+
+## Backlog/To Do Pull (Create Task Master Tasks)
+
+Use `/pull-backlog-todo` and `/pull-backlog-todo-assigned` to create Task Master tasks from existing Jira backlog/To Do issues.
+
+- De-duplicate by `jiraKey` and `jiraIssueId` already present in `.taskmaster/tasks/tasks.json`.
+- Created Task Master tasks must store `jiraKey` and `jiraIssueId` so future `/sync` and status-change commands transition the existing Jira issue (rather than creating a new one).
+- Respect `.tact/config.toml` defaults for JQL selection; assigned-only mode adds `assignee = currentUser()`.
 
 ## Handling Transition Errors
 

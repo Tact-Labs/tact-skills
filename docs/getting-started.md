@@ -32,6 +32,10 @@ Your project structure should now look like:
 │       ├── cancel-task.md
 │       ├── check-connection.md
 │       ├── complete-task.md
+│       ├── fetch-backlog-todo-assigned.md
+│       ├── fetch-backlog-todo.md
+│       ├── pull-backlog-todo-assigned.md
+│       ├── pull-backlog-todo.md
 │       ├── review-task.md
 │       ├── start-task.md
 │       ├── sync.md
@@ -98,6 +102,10 @@ This lets you run:
 /prompts:sync
 /prompts:sync-task
 /prompts:start-task
+/prompts:fetch-backlog-todo
+/prompts:fetch-backlog-todo-assigned
+/prompts:pull-backlog-todo
+/prompts:pull-backlog-todo-assigned
 ```
 
 ### Step 4: Configure MCP servers
