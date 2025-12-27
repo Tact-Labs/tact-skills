@@ -251,12 +251,52 @@
         "updatedAt": "2025-12-27T18:09:59.944Z",
         "linearIssueId": "68ed717d-8ee8-454e-9dab-4f29c8d06a71",
         "linearIdentifier": "TAC-50"
+      },
+      {
+        "id": "26",
+        "title": "Define CLI scope and UX for @tact/skills",
+        "description": "Specify the CLI commands, arguments, and defaults for the TACT skills installer.",
+        "details": "Define the behavior for `tact init` and `tact add <name> --agent=claude|codex` (default claude). Decide optional commands like `tact list` or `tact info`. Document install targets for Claude (.claude/skills + .claude/commands) vs Codex ($CODEX_HOME).",
+        "testStrategy": "Review the command spec against current docs and ensure it covers the common install flows for both Claude and Codex.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": [],
+        "updatedAt": "2025-12-27T18:27:32.000Z"
+      },
+      {
+        "id": "27",
+        "title": "Implement @tact/skills npm CLI package",
+        "description": "Build the Node-based CLI that installs TACT skills into a project or Codex home.",
+        "details": "Create a package named `@tact/skills` with a `tact` bin. Implement `tact init` (create dirs, optional config scaffold) and `tact add <name> --agent` (copy skills/commands to target). Include a skill registry sourced from the package contents and basic validation for unknown skills.",
+        "testStrategy": "Run the CLI locally against a sample project and confirm files are copied for both claude and codex targets.",
+        "priority": "high",
+        "dependencies": [
+          "26"
+        ],
+        "status": "pending",
+        "subtasks": [],
+        "updatedAt": "2025-12-27T18:27:32.000Z"
+      },
+      {
+        "id": "28",
+        "title": "Document @tact/skills CLI usage",
+        "description": "Add install and usage documentation for the new CLI.",
+        "details": "Update README/docs with `npm i -g @tact/skills` (or `npx @tact/skills`) examples, command reference, and usage examples for both claude and codex flows.",
+        "testStrategy": "Follow the docs in a clean repo and verify the CLI produces the expected directory layout.",
+        "priority": "medium",
+        "dependencies": [
+          "27"
+        ],
+        "status": "pending",
+        "subtasks": [],
+        "updatedAt": "2025-12-27T18:27:32.000Z"
       }
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2025-12-27T18:09:59.944Z",
-      "taskCount": 13,
+      "lastModified": "2025-12-27T18:27:32.000Z",
+      "taskCount": 16,
       "completedCount": 13,
       "tags": [
         "master"
