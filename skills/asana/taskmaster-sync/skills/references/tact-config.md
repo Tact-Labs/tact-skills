@@ -32,3 +32,9 @@ review = "Review"
 done = "Complete"
 ```
 
+Optional backlog/todo filters (used by fetch/pull commands):
+
+```toml
+[filters.asana]
+todo_sections = ["To Do", "Backlog"]
+```

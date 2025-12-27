@@ -30,3 +30,9 @@ Optional mapping overrides:
 review = "In Review"
 ```
 
+Optional backlog/todo filters (used by fetch/pull commands):
+
+```toml
+[filters.linear]
+backlog_states = ["Backlog", "Todo"]
+```

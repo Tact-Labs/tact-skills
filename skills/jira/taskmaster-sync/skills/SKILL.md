@@ -1,6 +1,6 @@
 ---
 name: jira-taskmaster-sync
-description: Syncs Task Master tasks to Jira workspace. Use this skill when (1) starting work on a Task Master task (automatically sync to Jira "In Progress"), (2) completing a Task Master task (sync to Jira "Done"), (3) manually syncing all tasks to Jira, or (4) checking Jira connection. This skill ensures all Task Master task status changes are reflected in Jira via workflow transitions.
+description: Syncs Task Master tasks to Jira workspace and can fetch backlog/To Do issues for preview. Use this skill when (1) starting work on a Task Master task (transition to "In Progress"), (2) completing a Task Master task (transition to "Done"), (3) syncing all tasks to Jira, (4) fetching backlog/To Do issues to preview what would map to Task Master "pending", or (5) checking Jira connection. This skill ensures all Task Master task status changes are reflected in Jira via workflow transitions.
 ---
 
 # Task Master to Jira Sync
@@ -157,6 +157,14 @@ This skill should be invoked automatically when:
 To sync all tasks manually, read `.taskmaster/tasks/tasks.json` and sync each task using the transition workflow.
 
 See `references/sync-workflow.md` for the complete step-by-step workflow.
+
+## Backlog/To Do Fetch (Preview)
+
+Use the `/fetch-backlog-todo` and `/fetch-backlog-todo-assigned` commands to list Jira issues that are in backlog/To Do and return a Task Master status preview (without modifying `.taskmaster/tasks/tasks.json`).
+
+- Default JQL uses `statusCategory = "To Do"` (optionally overridden via `filters.jira.todo_statuses`).
+- Assigned-only mode adds `assignee = currentUser()`.
+- Map To Do category issues to `taskMasterPreviewStatus = "pending"`.
 
 ## Handling Transition Errors
 

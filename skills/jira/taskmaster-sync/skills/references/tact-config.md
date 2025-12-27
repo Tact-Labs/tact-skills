@@ -30,3 +30,10 @@ Optional mapping overrides:
 review = "In Review"
 ```
 
+Optional backlog/todo filters (used by fetch/pull commands):
+
+```toml
+[filters.jira]
+todo_statuses = ["To Do"]     # optional: prefer exact status names over statusCategory
+extra_jql = "labels not in (TACT)"  # optional: appended as AND (<extra_jql>)
+```

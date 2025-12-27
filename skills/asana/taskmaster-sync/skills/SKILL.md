@@ -1,6 +1,6 @@
 ---
 name: asana-taskmaster-sync
-description: Syncs Task Master tasks to Asana workspace. Use this skill when (1) starting work on a Task Master task (automatically sync to Asana "In Progress" section), (2) completing a Task Master task (sync to Asana "Complete" section and mark completed), (3) manually syncing all tasks to Asana, or (4) checking Asana workspace connection. This skill ensures all Task Master task status changes are reflected in Asana with the "TACT" tag.
+description: Syncs Task Master tasks to Asana workspace and can fetch backlog/To Do tasks for preview. Use this skill when (1) starting work on a Task Master task, (2) completing a Task Master task, (3) syncing all tasks to Asana, (4) fetching backlog/To Do tasks to preview what would map to Task Master "pending", or (5) checking Asana workspace connection. This skill ensures all Task Master task status changes are reflected in Asana with the "TACT" tag.
 ---
 
 # Task Master to Asana Sync
@@ -175,3 +175,11 @@ See `references/sync-workflow.md` for the complete step-by-step workflow.
 3. **Task GIDs**: Asana uses long numeric GIDs, not UUIDs
 4. **Tags vs Labels**: Asana uses tags (workspace-level) rather than labels
 5. **No Sub-issues**: Asana uses subtasks, which are different from Linear's sub-issues
+
+## Backlog/To Do Fetch (Preview)
+
+Use the `/fetch-backlog-todo` and `/fetch-backlog-todo-assigned` commands to list Asana tasks in "To Do"/backlog sections (and not completed) and return a Task Master status preview (without modifying `.taskmaster/tasks/tasks.json`).
+
+- Resolve `filters.asana.todo_sections` (default: `["To Do", "Backlog"]`) and map to section GIDs via `asana/list_sections`.
+- Fetch tasks per section with pagination (tool availability varies by MCP server).
+- Map tasks in these sections to `taskMasterPreviewStatus = "pending"`.

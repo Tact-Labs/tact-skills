@@ -1,6 +1,6 @@
 ---
 name: linear-taskmaster-sync
-description: Syncs Task Master tasks to Linear workspace. Use this skill when (1) starting work on a Task Master task (automatically sync to Linear "In Progress"), (2) completing a Task Master task (sync to Linear "Done"), (3) manually syncing all tasks to Linear, or (4) checking Linear workspace connection. This skill ensures all Task Master task status changes are reflected in Linear with the "TACT" label.
+description: Syncs Task Master tasks to Linear workspace and can fetch backlog/todo issues for preview. Use this skill when (1) starting work on a Task Master task (automatically sync to Linear "In Progress"), (2) completing a Task Master task (sync to Linear "Done"), (3) syncing all tasks to Linear, (4) fetching backlog/todo issues to preview what would map to Task Master "pending", or (5) checking Linear workspace connection. This skill ensures all Task Master task status changes are reflected in Linear with the "TACT" label.
 ---
 
 # Task Master to Linear Sync
@@ -131,3 +131,12 @@ This skill should be invoked automatically when:
 To sync all tasks manually, read `.taskmaster/tasks/tasks.json` and sync each task.
 
 See `references/sync-workflow.md` for the complete step-by-step workflow.
+
+## Backlog/To Do Fetch (Preview)
+
+Use the `/fetch-backlog-todo` and `/fetch-backlog-todo-assigned` commands to list Linear issues in backlog/todo states and return a Task Master status preview (without modifying `.taskmaster/tasks/tasks.json`).
+
+- Resolve `filters.linear.backlog_states` (default: `["Backlog", "Todo"]`) and map to state IDs via `linear/list_issue_statuses`.
+- If no configured state names match, fall back to Linear state types `backlog` and `unstarted`.
+- List issues per state with pagination via `linear/list_issues`, optionally filtering `assignee: "me"` for assigned-only mode.
+- For returned items, map backlog/todo states to `taskMasterPreviewStatus = "pending"`.

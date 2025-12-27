@@ -28,3 +28,8 @@ cancelled = "Canceled"
 [filters.linear]
 backlog_states = ["Backlog", "Todo"]
 
+[filters.jira]
+todo_statuses = ["To Do"]
+
+[filters.asana]
+todo_sections = ["To Do", "Backlog"]

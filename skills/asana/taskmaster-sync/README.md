@@ -16,6 +16,8 @@ Synchronizes Task Master tasks with Asana tasks.
 | `/complete-task <id>` | Mark task done and sync to Asana |
 | `/review-task <id>` | Mark task for review and sync to Asana |
 | `/cancel-task <id>` | Cancel task and sync to Asana |
+| `/fetch-backlog-todo` | List backlog/To Do tasks in Asana (preview) |
+| `/fetch-backlog-todo-assigned` | List backlog/To Do tasks assigned to you (preview) |
 | `/sync` | Sync all tasks to Asana |
 | `/sync-task <id>` | Sync a specific task to Asana |
 | `/check-connection` | Verify Asana connection |

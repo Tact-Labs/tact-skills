@@ -84,6 +84,13 @@ These fields are reserved for backlog/todo fetch/pull commands:
 ```toml
 [filters.linear]
 backlog_states = ["Backlog", "Todo"]
+
+[filters.jira]
+todo_statuses = ["To Do"]      # optional: prefer exact status names over statusCategory
+extra_jql = "labels not in (TACT)"     # optional: appended as AND (<extra_jql>)
+
+[filters.asana]
+todo_sections = ["To Do", "Backlog"]
 ```
 
 ## Validation Behavior
@@ -97,4 +104,3 @@ the sync command should stop and report a clear error pointing at the file and t
 ## Sample Config
 
 See `docs/examples/tact-config.toml`.
-
