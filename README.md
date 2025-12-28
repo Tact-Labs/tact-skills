@@ -8,11 +8,11 @@ TACT (Task Alignment & Context Tool) Skills provides a collection of Agent skill
 
 ## Compatibility Matrix
 
-| PM Tool | Task Master | Status |
-| ------- | ----------- | ------ |
-| Linear  | ✅          | Ready  |
-| Jira    | ✅          | Ready  |
-| Asana   | ✅          | Ready  |
+| PM Tool | Task Master | Speckit | Status |
+| ------- | ----------- | ------- | ------ |
+| Linear  | ✅          | ✅      | Ready  |
+| Jira    | ✅          | ✅      | Ready  |
+| Asana   | ✅          | ✅      | Ready  |
 
 ## Agent Compatibility Matrix
 
@@ -50,18 +50,21 @@ See [docs/cli.md](docs/cli.md) and [docs/getting-started.md](docs/getting-starte
 ### Linear
 
 - [taskmaster-sync](skills/linear/taskmaster-sync/) - Sync Task Master tasks to Linear
+- [speckit-sync](skills/linear/speckit-sync/) - Sync Speckit tasks to Linear
 
 Setup: [skills/linear/README.md](skills/linear/README.md)
 
 ### Jira
 
 - [taskmaster-sync](skills/jira/taskmaster-sync/) - Sync Task Master tasks to Jira
+- [speckit-sync](skills/jira/speckit-sync/) - Sync Speckit tasks to Jira
 
 Setup: [skills/jira/README.md](skills/jira/README.md)
 
 ### Asana
 
 - [taskmaster-sync](skills/asana/taskmaster-sync/) - Sync Task Master tasks to Asana
+- [speckit-sync](skills/asana/speckit-sync/) - Sync Speckit tasks to Asana
 
 Setup: [skills/asana/README.md](skills/asana/README.md)
 

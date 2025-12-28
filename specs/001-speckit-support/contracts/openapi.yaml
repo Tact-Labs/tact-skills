@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: Speckit Sync API
+  version: 1.0.0
+  description: API surface for syncing Speckit tasks with PM tools.
+servers:
+  - url: https://localhost
+paths:
+  /sync:
+    post:
+      summary: Sync all Speckit tasks to the PM tool
+      responses:
+        "200":
+          description: Sync completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncResult"
+  /tasks/{taskId}/sync:
+    post:
+      summary: Sync a single Speckit task to the PM tool
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Task sync completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncResult"
+  /tasks/{taskId}/status:
+    patch:
+      summary: Update a Speckit task status and sync to PM tool
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+              required:
+                - status
+      responses:
+        "200":
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncResult"
+  /backlog/import:
+    post:
+      summary: Import PM backlog issues into Speckit tasks
+      responses:
+        "200":
+          description: Backlog imported
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncResult"
+components:
+  schemas:
+    SyncResult:
+      type: object
+      properties:
+        created:
+          type: integer
+        updated:
+          type: integer
+        skipped:
+          type: integer
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/SyncError"
+    SyncError:
+      type: object
+      properties:
+        taskId:
+          type: string
+        message:
+          type: string

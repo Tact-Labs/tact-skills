@@ -6,7 +6,7 @@ Setup instructions for connecting Linear to Claude Code or Codex via MCP.
 
 The Linear MCP server enables Claude Code and Codex to interact with your Linear workspace, allowing you to:
 - Create, update, and manage issues
-- Sync task statuses between Task Master and Linear
+- Sync task statuses between Task Master or Speckit and Linear
 - Query projects, teams, and workflow states
 - Automate issue management through TACT skills
 
@@ -166,6 +166,7 @@ The Linear MCP server provides these tools:
 | Skill | Description |
 |-------|-------------|
 | [taskmaster-sync](taskmaster-sync/) | Sync Task Master tasks to Linear |
+| [speckit-sync](speckit-sync/) | Sync Speckit tasks to Linear |
 
 ## Sample Configuration
 

@@ -11,6 +11,12 @@ node_modules/
 
 # Environment variables
 .env
+.env*
+
+# Build outputs
+dist/
+build/
+coverage/
 
 # Editor directories and files
 .idea
@@ -23,3 +29,10 @@ node_modules/
 
 # OS specific
 .DS_Store·
+
+.codex/sessions/
+.codex/skills
+.codex/auth.json
+.codex/config.toml
+.codex/history.jsonl
+.codex/version.json

@@ -1,4 +1,4 @@
-# Claude PM Sync Skills - Product Requirements Document
+# TACT Skills - Product Requirements Document
 
 ## Problem Statement
 
@@ -6,23 +6,27 @@ Solo developers and small teams using AI-assisted development tools face a disco
 
 ## Solution
 
-A collection of Claude Code skills (markdown files) that teach Claude how to sync tasks between spec tools and PM tools using existing MCP plugins. Users copy the skill files they need to their project's `.claude/` directory.
+TACT (Task Alignment & Context Tool) Skills provides a collection of Agent skills that synchronize spec-driven development tools with project management platforms. Users install skills via the `@tact/skills` CLI or manually copy files to their project.
 
-**This repository contains only markdown files:**
-- Skill definitions (SKILL.md)
+**This repository contains:**
+- Skill definitions (SKILL.md) and reference docs
 - Command files (start-task.md, complete-task.md, etc.)
 - Setup documentation (README.md files)
+- `@tact/skills` CLI installer (Node.js package)
+- Configuration schema (.tact/config.toml support)
 
 **This repository does NOT contain:**
-- Install scripts or CLI tools
-- MCP server implementations
-- Any executable code
+- MCP server implementations (uses existing MCP plugins)
 
 ## Target Users
 
-Solo developers and small teams using Claude Code with:
+Solo developers and small teams using AI coding agents with:
 - A spec tool (Task Master, Spec Kit, Kiro, BMAD Code)
 - A PM tool with an MCP plugin (Linear, Jira, Asana)
+
+Supported agents:
+- **Claude Code** - Full support for all PM tools
+- **Codex CLI** - Linear support only
 
 ## Repository Structure
 
@@ -32,7 +36,9 @@ skills/
 │   ├── README.md                    # Linear MCP plugin setup guide
 │   └── taskmaster-sync/
 │       ├── README.md                # Task Master setup + usage
-│       ├── SKILL.md                 # Main skill definition
+│       ├── skills/
+│       │   ├── SKILL.md             # Main skill definition
+│       │   └── references/          # Status mapping, sync workflow, config docs
 │       └── commands/
 │           ├── start-task.md
 │           ├── complete-task.md
@@ -40,7 +46,11 @@ skills/
 │           ├── cancel-task.md
 │           ├── sync.md
 │           ├── sync-task.md
-│           └── check-connection.md
+│           ├── check-connection.md
+│           ├── fetch-backlog-todo.md
+│           ├── fetch-backlog-todo-assigned.md
+│           ├── pull-backlog-todo.md
+│           └── pull-backlog-todo-assigned.md
 │
 ├── jira/
 │   ├── README.md                    # Jira MCP plugin setup guide
@@ -53,10 +63,14 @@ skills/
         └── (same structure)
 
 docs/
-├── getting-started.md               # How to use this repo
-└── status-mapping.md                # Canonical status definitions
+├── getting-started.md               # How to install skills
+├── cli.md                           # tact CLI reference
+├── tact-config.md                   # .tact/config.toml documentation
+├── status-mapping.md                # Canonical status definitions
+└── taskmaster-setup.md              # Task Master installation guide
 
 README.md                            # Project overview
+package.json                         # @tact/skills npm package
 ```
 
 ## Capability: PM Tool Setup Guides
@@ -93,15 +107,18 @@ Each PM tool folder contains a README.md explaining how to configure the MCP plu
 
 Skills that sync Task Master tasks with PM tools.
 
-### Feature: Linear/TaskMaster Skill (skills/linear/taskmaster-sync/)
+### Feature: Linear/TaskMaster Skill (skills/linear/taskmaster-sync/) ✅ COMPLETE
 - **README.md**: How to install skill + link to Task Master docs
-- **SKILL.md**: Skill definition with:
+- **skills/SKILL.md**: Skill definition with:
   - Description of sync behavior
   - Status mapping (pending->Backlog, in-progress->In Progress, done->Done, etc.)
   - Instructions for reading tasks from .taskmaster/tasks/tasks.json
   - Instructions for using Linear MCP plugin (list_teams, create_issue, update_issue, etc.)
   - How to store linearIssueId and linearIdentifier in task metadata
-- **commands/**: 7 command files
+  - TACT config support (.tact/config.toml)
+- **skills/references/**: Supporting documentation
+  - status-mapping.md, sync-workflow.md, tact-config.md
+- **commands/**: 11 command files
   - start-task.md: Set task to in-progress, sync to Linear "In Progress"
   - complete-task.md: Set task to done, sync to Linear "Done"
   - review-task.md: Set task to review, sync to Linear "In Review" (or fallback)
@@ -109,50 +126,123 @@ Skills that sync Task Master tasks with PM tools.
   - sync.md: Full sync of all tasks
   - sync-task.md: Sync single task by ID
   - check-connection.md: Verify Linear MCP plugin is working
+  - fetch-backlog-todo.md: List backlog/todo issues from Linear
+  - fetch-backlog-todo-assigned.md: List backlog/todo issues assigned to current user
+  - pull-backlog-todo.md: Create Task Master tasks from Linear backlog
+  - pull-backlog-todo-assigned.md: Create Task Master tasks from assigned Linear issues
 
-### Feature: Jira/TaskMaster Skill (skills/jira/taskmaster-sync/)
+### Feature: Jira/TaskMaster Skill (skills/jira/taskmaster-sync/) ✅ COMPLETE
 - **Same structure as Linear version**
 - **Key differences**:
-  - Uses Jira MCP plugin calls
+  - Uses Jira MCP plugin calls (Atlassian plugin)
   - Jira uses transitions instead of direct state changes
   - Stores jiraIssueId and jiraKey in task metadata
   - Status mapping uses Jira workflow states
+- **Claude Code only** (no Codex support - Atlassian MCP not available for Codex)
 
-### Feature: Asana/TaskMaster Skill (skills/asana/taskmaster-sync/)
+### Feature: Asana/TaskMaster Skill (skills/asana/taskmaster-sync/) ✅ COMPLETE
 - **Same structure as Linear version**
 - **Key differences**:
   - Uses Asana MCP plugin calls
   - Asana uses sections for status (or completed boolean)
   - Uses tags instead of labels
-  - Stores asanaTaskId in task metadata
+  - Stores asanaTaskGid and asanaProjectGid in task metadata
+- **Claude Code only** (no Codex support - Asana MCP not available for Codex)
 
 ---
 
-## Capability: Documentation
+## Capability: Documentation ✅ COMPLETE
 
-### Feature: Main README.md
+### Feature: Main README.md ✅
 - Project overview and purpose
-- Quick start guide (copy files to .claude/)
-- Compatibility matrix (which skills are available)
+- Quick start guide using `tact` CLI
+- Compatibility matrices (PM tools × spec tools, PM tools × agents)
 - Links to PM tool setup guides
 - Contributing guidelines
 
-### Feature: Getting Started Guide (docs/getting-started.md)
+### Feature: Getting Started Guide (docs/getting-started.md) ✅
 - Step-by-step setup instructions
-- How to copy skill files to your project
+- How to use the `tact` CLI to install skills
 - How to verify the skill is loaded
 - Example workflow
 
-### Feature: Status Mapping Reference (docs/status-mapping.md)
+### Feature: CLI Reference (docs/cli.md) ✅
+- Full command reference for `tact` CLI
+- `tact init`, `tact add`, `tact list`, `tact info` usage
+- Options for Claude Code vs Codex targets
+- Overwrite policies and exit codes
+
+### Feature: TACT Config Guide (docs/tact-config.md) ✅
+- `.tact/config.toml` schema and fields
+- Default values and precedence
+- How config affects sync behavior
+
+### Feature: Status Mapping Reference (docs/status-mapping.md) ✅
 - Canonical status definitions (pending, in-progress, done, review, deferred, cancelled)
 - Mapping table for each PM tool
 - How status sync works
 
+### Feature: Task Master Setup (docs/taskmaster-setup.md) ✅
+- How to install Task Master
+- Integration with TACT skills
+
 ---
 
-## Capability: Future Spec Tool Adapters
+## Capability: @tact/skills CLI ✅ COMPLETE
 
-These are documented for future implementation after Task Master skills are complete.
+### Feature: CLI Package (package.json + bin/tact)
+- npm package `@tact/skills` with `tact` binary
+- Installable globally or via npx
+- TypeScript/Node.js implementation
+
+### Feature: tact init Command ✅
+- Creates target directories (.claude/skills, .claude/commands or $CODEX_HOME/skills)
+- Prompts for .tact/config.toml creation
+- Supports --agent claude|codex flag
+
+### Feature: tact add Command ✅
+- Installs skill files to target location
+- Supports --as <name> for custom install names
+- Handles overwrite policies (prompt/skip/replace)
+- --commands flag for Claude command files
+- --prompts flag for Codex prompt files
+
+### Feature: tact list/info Commands ✅
+- Lists available skills in the package
+- Shows skill details and agent compatibility
+
+---
+
+## Capability: TACT Configuration ✅ COMPLETE
+
+### Feature: .tact/config.toml Support ✅
+- User-editable config file for sync defaults
+- Fields: project name, user name, assign-to-self, TACT tag
+- Optional: default PM tool, team/project IDs, label mappings, backlog filters
+- Loader with validation and sensible defaults
+
+---
+
+## Capability: Backlog Sync ✅ COMPLETE
+
+### Feature: Fetch Backlog/Todo Commands ✅
+- fetch-backlog-todo.md: List all backlog/todo issues from PM tool
+- fetch-backlog-todo-assigned.md: List only issues assigned to current user
+- Supports all three PM tools (Linear, Jira, Asana)
+- Pagination handling and status mapping
+
+### Feature: Pull Backlog into Task Master ✅
+- pull-backlog-todo.md: Create Task Master tasks from PM backlog
+- pull-backlog-todo-assigned.md: Create tasks from assigned issues only
+- Stores PM IDs in task metadata
+- Deduplication by existing metadata
+- Uses defaults from .tact/config.toml
+
+---
+
+## Capability: Future Spec Tool Adapters (DEFERRED)
+
+These are documented for future implementation.
 
 ### Spec Kit Adapter Skills
 - Research Spec Kit task format and file locations
@@ -171,37 +261,56 @@ These are documented for future implementation after Task Master skills are comp
 
 ## Development Phases
 
-### Phase 1: Foundation + Linear/TaskMaster
+### Phase 1: Foundation + Linear/TaskMaster ✅ COMPLETE
 **Goal**: Complete working Linear + Task Master integration as reference implementation
 
-Tasks:
-1. Create main README.md with project overview and quick start
-2. Create docs/getting-started.md with detailed setup instructions
-3. Create docs/status-mapping.md with canonical definitions
-4. Create skills/linear/README.md with Linear MCP plugin setup
-5. Review and update existing skills/linear/taskmaster-sync/ files to match structure
-6. Ensure all 7 commands work correctly with Linear MCP plugin
-7. Create skills/linear/taskmaster-sync/README.md with Task Master setup link
+Completed:
+1. ✅ Main README.md with project overview and quick start
+2. ✅ docs/getting-started.md with detailed setup instructions
+3. ✅ docs/status-mapping.md with canonical definitions
+4. ✅ skills/linear/README.md with Linear MCP plugin setup
+5. ✅ skills/linear/taskmaster-sync/ with SKILL.md, references, and 11 commands
+6. ✅ skills/linear/taskmaster-sync/README.md with Task Master setup link
 
-### Phase 2: Jira/TaskMaster
+### Phase 2: Jira/TaskMaster ✅ COMPLETE
 **Goal**: Add Jira support using Linear as template
 
-Tasks:
-1. Create skills/jira/README.md with Jira MCP plugin setup
-2. Create skills/jira/taskmaster-sync/SKILL.md adapted for Jira
-3. Create skills/jira/taskmaster-sync/commands/ (7 files)
-4. Create skills/jira/taskmaster-sync/README.md
+Completed:
+1. ✅ skills/jira/README.md with Jira MCP plugin setup
+2. ✅ skills/jira/taskmaster-sync/SKILL.md adapted for Jira
+3. ✅ skills/jira/taskmaster-sync/commands/ (11 files)
+4. ✅ skills/jira/taskmaster-sync/README.md
 
-### Phase 3: Asana/TaskMaster
+### Phase 3: Asana/TaskMaster ✅ COMPLETE
 **Goal**: Add Asana support
 
-Tasks:
-1. Create skills/asana/README.md with Asana MCP plugin setup
-2. Create skills/asana/taskmaster-sync/SKILL.md adapted for Asana
-3. Create skills/asana/taskmaster-sync/commands/ (7 files)
-4. Create skills/asana/taskmaster-sync/README.md
+Completed:
+1. ✅ skills/asana/README.md with Asana MCP plugin setup
+2. ✅ skills/asana/taskmaster-sync/SKILL.md adapted for Asana
+3. ✅ skills/asana/taskmaster-sync/commands/ (11 files)
+4. ✅ skills/asana/taskmaster-sync/README.md
 
-### Phase 4: Future Spec Tools (Deferred)
+### Phase 4: Configuration & Backlog Sync ✅ COMPLETE
+**Goal**: Add user configuration and bidirectional sync
+
+Completed:
+1. ✅ .tact/config.toml schema and loader
+2. ✅ docs/tact-config.md documentation
+3. ✅ fetch-backlog-todo commands for all PM tools
+4. ✅ pull-backlog-todo commands for all PM tools
+
+### Phase 5: CLI Installer ✅ COMPLETE
+**Goal**: Create npm package for easy skill installation
+
+Completed:
+1. ✅ @tact/skills npm package with tact binary
+2. ✅ tact init command with config prompts
+3. ✅ tact add command with overwrite policies
+4. ✅ tact list/info commands
+5. ✅ docs/cli.md command reference
+6. ✅ Codex support for Linear skills
+
+### Phase 6: Future Spec Tools (DEFERRED)
 **Goal**: Add support for Spec Kit, Kiro, BMAD Code
 
 - Research each tool's task format
@@ -210,18 +319,22 @@ Tasks:
 
 ---
 
-## Success Criteria
+## Success Criteria ✅ MET
 
-- User can copy skill files to their project and sync Task Master to Linear within 5 minutes
-- All 7 commands work correctly for each PM tool integration
-- Documentation is clear and complete
-- Skills use correct MCP plugin calls (verified against real PM tools)
+- ✅ User can install skills via `tact` CLI and sync Task Master within 5 minutes
+- ✅ All 11 commands work correctly for each PM tool integration
+- ✅ Documentation is clear and complete
+- ✅ Skills use correct MCP plugin calls (verified against real PM tools)
+- ✅ Bidirectional sync: push task status AND pull backlog from PM tools
+- ✅ User configuration via .tact/config.toml
+- ✅ Multi-agent support (Claude Code + Codex for Linear)
 
 ---
 
 ## Notes
 
-- Existing skills/linear/taskmaster-sync/ files should be reviewed and updated, not rewritten from scratch
-- Each skill should be self-contained (user only copies what they need)
-- Commands should use mcp-cli patterns for calling MCP tools
-- SKILL.md files should include status mapping reference inline
+- Each skill is self-contained (user only installs what they need)
+- Commands use mcp-cli patterns for calling MCP tools
+- SKILL.md files include status mapping reference inline
+- skills/ directory contains source files; CLI copies to target locations
+- Codex support is limited to Linear due to MCP plugin availability

@@ -18,6 +18,7 @@ npx @tact/skills --help
 # from your project root
 tact init
 tact add linear-taskmaster-sync --as taskmaster-sync
+tact add linear-speckit-sync --as speckit-sync
 ```
 
 `tact init` prompts for `.tact/config.toml` defaults (use `--no-tact-config` to skip).
@@ -29,9 +30,11 @@ Codex installs into `$CODEX_HOME` (default: `~/.codex`). Only the `linear-*` ski
 ```bash
 tact init --agent codex
 tact add linear-taskmaster-sync --agent codex
+tact add linear-speckit-sync --agent codex
 
 # optionally mirror command markdown files into Codex prompts
 tact add linear-taskmaster-sync --agent codex --prompts
+tact add linear-speckit-sync --agent codex --prompts
 ```
 
 See `docs/cli.md` for a complete command reference.

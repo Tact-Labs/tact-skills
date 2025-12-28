@@ -194,6 +194,7 @@ Here's a complete `.mcp.json` with both Task Master and Asana:
 | Skill | Description |
 |-------|-------------|
 | [taskmaster-sync](taskmaster-sync/) | Sync Task Master tasks to Asana |
+| [speckit-sync](speckit-sync/) | Sync Speckit tasks to Asana |
 
 ## Troubleshooting
 

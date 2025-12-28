@@ -20,6 +20,7 @@ Claude Code (from your project root):
 ```bash
 tact init
 tact add linear-taskmaster-sync --as taskmaster-sync
+tact add linear-speckit-sync --as speckit-sync
 ```
 
 Codex (global, default `$CODEX_HOME` is `~/.codex`):
@@ -27,9 +28,11 @@ Codex (global, default `$CODEX_HOME` is `~/.codex`):
 ```bash
 tact init --agent codex
 tact add linear-taskmaster-sync --agent codex
+tact add linear-speckit-sync --agent codex
 
 # optional: also install namespaced prompts into $CODEX_HOME/prompts
 tact add linear-taskmaster-sync --agent codex --prompts
+tact add linear-speckit-sync --agent codex --prompts
 ```
 
 ## Skill IDs
@@ -37,8 +40,11 @@ tact add linear-taskmaster-sync --agent codex --prompts
 Skill IDs are derived from the directory structure under `skills/`:
 
 - `linear-taskmaster-sync` (agents: `claude`, `codex`)
+- `linear-speckit-sync` (agents: `claude`, `codex`)
 - `jira-taskmaster-sync` (agents: `claude`)
+- `jira-speckit-sync` (agents: `claude`)
 - `asana-taskmaster-sync` (agents: `claude`)
+- `asana-speckit-sync` (agents: `claude`)
 
 You can also pass a path-like alias (it normalizes to the same ID):
 

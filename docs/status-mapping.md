@@ -15,6 +15,10 @@ Task Master uses these canonical statuses:
 | `deferred` | Task postponed for later |
 | `cancelled` | Task will not be completed |
 
+Speckit tasks SHOULD use the same canonical status values in `specs/*/tasks.md`.
+When Speckit uses alternate labels (e.g., "todo", "wip"), normalize them to the
+canonical set above before syncing.
+
 ## Platform Mappings
 
 ### Linear
