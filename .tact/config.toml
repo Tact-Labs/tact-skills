@@ -1,0 +1,6 @@
+[tact]
+project = "tact-skills"
+user = "me"
+assign_to_self = false
+tag = "TACT"
+default_pm = "linear"

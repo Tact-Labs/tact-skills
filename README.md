@@ -1,6 +1,6 @@
 # TACT Skills
 
-Claude Code and Codex skills for syncing spec-driven development tools with project management platforms.
+Agent skills for syncing spec-driven development tools with project management platforms.
 
 ## Overview
 
